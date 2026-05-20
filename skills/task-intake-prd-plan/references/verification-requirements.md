@@ -61,7 +61,38 @@ Use this structure:
 ### 剩余风险
 - what is still unverified or environment-limited
 
-## 4. Minimum Questions the Output Must Answer
+## 4. User-Path Evidence Requirement
+
+For task packages that include `feature_list.json`, every feature marked `passes: true` must have evidence from a user-path test.
+
+Acceptable evidence includes:
+
+- browser screenshot for headful UI validation
+- browser automation log for headless validation
+- API request / response log for backend-only flows
+- command output from a targeted smoke script
+- test runner output for the specific scenario
+
+The evidence path should be recorded in both:
+
+- the feature item's `evidence` array in `feature_list.json`
+- the current round section in `progress.md`
+
+If evidence cannot be captured, leave `passes: false` and explain the blocker, risk, and next step in `progress.md`.
+
+## 5. Round-Close Verification
+
+Before ending a development execution round, verify and record:
+
+1. which user-path test was run
+2. where its evidence is saved
+3. which `feature_list.json` items changed
+4. which commit contains the round
+5. whether `git status` is clean
+
+If any item is blocked, the round may stop only if the blocker and dirty state are explicitly documented in `progress.md`.
+
+## 6. Minimum Questions the Output Must Answer
 
 For TDD + validation claims to be credible, the output must answer:
 
@@ -69,3 +100,5 @@ For TDD + validation claims to be credible, the output must answer:
 2. how did it fail before the fix?
 3. how did it pass after the fix?
 4. what user-visible result proves the benefit?
+5. which user-path evidence proves each `passes: true` feature?
+6. can the next agent continue without asking the user?

@@ -7,6 +7,7 @@ Use this workflow when the request has at least one of these traits:
 - touches multiple modules or systems
 - changes permissions, configuration, data flow, admin tooling, or shared behavior
 - asks for a PRD, development plan, or structured handoff
+- needs multi-round execution, resumable progress, or main-agent audit
 - explicitly says "task prd plan", "确认需求", "先聊需求", "先扫描项目", "先看代码", "先给方案", "先别开发", "确认后再写文档", or "我确认后再开发"
 
 ## 2. Read First
@@ -111,9 +112,47 @@ Preferred order:
 
 1. update old task doc status if needed
 2. write the new PRD + development plan
-3. write the process log
+3. create `feature_list.json` when the work is executable, multi-round, or handoff-oriented
+4. create `progress.md` when the work is executable, multi-round, or handoff-oriented
+5. write the process log
 
-## 9. Agent Handoff Rules
+## 9. Task Package Mode
+
+Use task package mode when the task needs durable execution or future-agent handoff.
+
+Preferred structure:
+
+```text
+docs/tasks/<task-name>-<YYYYMMDD>/
+  prd.md
+  feature_list.json
+  progress.md
+  evidence/
+    screenshots/
+    logs/
+```
+
+`feature_list.json` splits the work into user-verifiable feature items. Each item must include:
+
+- feature description
+- user operation steps
+- acceptance method
+- `passes: false`
+
+All items start as `passes: false`. Only change an item to `passes: true` after running the corresponding user-path test and recording evidence.
+
+`progress.md` must be appended at the end of every development round with:
+
+- what this round completed
+- which files changed
+- what was tested
+- where the evidence lives
+- what remains
+- unresolved or unexplained failures
+- where the next agent should continue
+- commit hash and clean / dirty git status
+
+## 10. Agent Handoff Rules
 
 Every PRD / plan intended for execution must tell the receiving agent to:
 
@@ -122,10 +161,37 @@ Every PRD / plan intended for execution must tell the receiving agent to:
 - restate work plan, acceptance criteria, and forbidden actions to the user
 - wait if the user has not accepted the restatement
 - record task claim and completion status
+- keep `feature_list.json` and `progress.md` current
+- complete the round-close checklist before handoff
+
+## 11. Development Round-Close Checklist
+
+Before ending a development execution round, the executing agent must:
+
+1. run at least one user-path test for the affected flow
+2. update `progress.md`
+3. create a git commit
+4. confirm `git status` is clean
+
+This checklist applies to development execution rounds, not pure clarification or PRD-only rounds. If any item is blocked, explain the blocker, remaining risk, and next action in `progress.md`; keep unverified features at `passes: false`.
+
+## 12. Main Agent Audit
+
+For multi-agent or handoff work, the main agent review must check:
+
+- `feature_list.json` was truthfully updated
+- every `passes: true` item has evidence
+- `progress.md` lets the next agent continue without asking the user
+- required screenshots, logs, or command evidence exist
+- failed or unverified items are explicitly explained
+- the round has a git commit
+- `git status` is clean or dirty state is explicitly explained
+
+Write the audit result back to `progress.md`.
 
 The user should be asked to confirm workflow and acceptance, not unnecessary low-level implementation details.
 
-## 10. Planning Quality Bar
+## 13. Planning Quality Bar
 
 A good plan does all of these:
 
@@ -136,3 +202,5 @@ A good plan does all of these:
 - is handoff-ready for another agent
 - includes BDD-style acceptance scenarios
 - includes explicit forbidden actions
+- includes feature tracking when execution is multi-round or handoff-oriented
+- includes progress and audit requirements when another agent may continue the work

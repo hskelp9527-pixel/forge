@@ -1,13 +1,20 @@
 ---
 name: task-intake-prd-plan
-description: Requirement confirmation workflow for repo changes that should not jump straight into coding. Use when the user says task prd plan, 确认需求, 先聊需求, 先看代码, 先扫描项目, 先给方案, 先别开发, 我确认后再开发, or asks for PRD / development plan / process log / agent handoff. Default to demand clarification, code inspection, solution restatement, BDD acceptance scenarios, and user approval before choosing PRD writing or development. Enforce document naming, agent self-scan instructions, task claim/completion records, and no execution until the user accepts the agent's restated requirements, acceptance criteria, and forbidden actions.
+description: Requirement confirmation and auditable task-package workflow for repo changes that should not jump straight into coding. Use when the user says task prd plan, 确认需求, 先聊需求, 先看代码, 先扫描项目, 先给方案, 先别开发, 我确认后再开发, or asks for PRD / development plan / process log / agent handoff. Default to demand clarification, code inspection, solution restatement, BDD acceptance scenarios, and user approval before choosing PRD writing, task-package creation, or development. Enforce feature_list.json, progress.md, round-close checks, main-agent audit, document naming, agent self-scan instructions, task claim/completion records, and no execution until the user accepts the agent's restated requirements, acceptance criteria, and forbidden actions.
 ---
 
 # Task Intake PRD Plan
 
 ## Overview
 
-Use this skill to turn a fuzzy or high-impact codebase request into a confirmed task package before implementation starts. The default job is not "write a PRD"; the default job is to make the requirement clear enough that the user can decide whether the current stage should produce a PRD or proceed to development.
+Use this skill to turn a fuzzy or high-impact codebase request into a confirmed, executable, auditable task package before implementation starts. The default job is not "write a PRD"; the default job is to make the requirement clear enough that the user can decide whether the current stage should produce a PRD, create a handoff-ready task package, or proceed to development.
+
+When the work needs multi-round execution, future-agent handoff, or durable review, this skill must produce a task package that includes:
+
+- `prd.md` or the repo-standard PRD / development plan document
+- `feature_list.json` for machine-readable feature tracking
+- `progress.md` for round-by-round continuation notes
+- an optional `evidence/` directory for screenshots, logs, and command outputs
 
 ## Workflow
 
@@ -46,6 +53,8 @@ Do not force a PRD when immediate development is the better user outcome. Do not
 6. Write formal artifacts only after approval.
 The usual outputs are:
 - PRD + development plan
+- feature tracking file (`feature_list.json`) for multi-round or handoff work
+- continuation log (`progress.md`) for multi-round or handoff work
 - process log
 - optional status update to older task docs
 Use the templates in:
@@ -67,6 +76,71 @@ When a PRD, plan, or development instruction is intended for another agent, expl
 - restate the work plan, acceptance criteria, and forbidden actions before coding
 - wait for user approval if the user has not accepted that restatement
 - record task claim and completion status, including agent name, task name, branch, start time, completion time, and result
+- keep `feature_list.json` and `progress.md` current during execution
+- complete the round-close checklist before handing off
+
+9. Use task package mode for durable execution.
+Use task package mode when the request is multi-feature, multi-agent, multi-round, high-risk, likely to be resumed later, or explicitly asks for PRD / plan / process log / agent handoff. Prefer a directory such as:
+
+`docs/tasks/<task-name>-<YYYYMMDD>/`
+
+The package should contain:
+
+- `prd.md` or repo-standard planning document
+- `feature_list.json`
+- `progress.md`
+- `evidence/screenshots/` when browser or UI validation is required
+- `evidence/logs/` when command, API, or test output matters
+
+If the repo already has a stronger planning-document convention, follow the repo convention but still require `feature_list.json` and `progress.md` next to the task document or in a clearly linked task package directory.
+
+10. Require `feature_list.json` for executable task packages.
+Use `feature_list.json` to split work into user-verifiable feature items. Each item must include:
+
+- function / feature description
+- user operation steps
+- acceptance method
+- `passes: false`
+
+All feature items start with `passes: false`. An agent may set `passes` to `true` only after running the corresponding user-path test and recording evidence. Failed or unverified items must remain `false` with a note explaining what is missing.
+
+11. Require `progress.md` for every execution round.
+At the end of each execution round, append to `progress.md`:
+
+- what this round completed
+- which files changed
+- what was tested
+- where the screenshots / logs / command evidence live
+- what remains
+- any unresolved or unexplained failure
+- where the next agent should continue
+- git commit hash and whether `git status` is clean
+
+`progress.md` must let the next agent continue without asking the user to reconstruct context.
+
+12. Enforce the development round-close checklist.
+Before ending any development execution round, the executing agent must:
+
+1. run at least one user-path test for the affected flow
+2. update `progress.md`
+3. create a git commit
+4. confirm `git status` is clean
+
+This checklist applies to development execution rounds, not to pure clarification-only or PRD-only rounds. If a round cannot satisfy an item, the agent must explain the blocker in `progress.md`, keep affected `feature_list.json` items at `passes: false`, and state the remaining risk.
+
+13. Require main-agent audit.
+For multi-agent or handoff work, the main agent's review must audit more than the code diff. It must check:
+
+- whether `feature_list.json` was truthfully updated
+- whether every `passes: true` item has test evidence
+- whether `progress.md` is sufficient for the next agent to continue
+- whether screenshots / logs / command evidence exist where required
+- whether any failed or unverified item is unexplained
+- whether the round has a git commit
+- whether `git status` is clean or any dirty state is explicitly explained
+- whether the next agent can continue without asking the user
+
+Write the audit result back to `progress.md`.
 
 ## Hard Rules
 
@@ -78,6 +152,10 @@ When a PRD, plan, or development instruction is intended for another agent, expl
 - Do not let a handoff agent rely only on the PRD. The document must tell it to rescan the code before implementation.
 - Do not describe implementation without also stating why it matters and what user-facing impact it causes.
 - Do not claim validation unless the exact validation was actually run.
+- Do not mark a feature as passing in `feature_list.json` unless the corresponding user-path test was run and evidence was recorded.
+- Do not end a development execution round without updating `progress.md`.
+- Do not leave dirty git state at handoff unless the dirty files are explicitly explained in `progress.md`.
+- Do not let main-agent review stop at code diff review for handoff work.
 
 ## Output Standard
 
@@ -90,6 +168,9 @@ When this skill produces task packages for another agent, make each task indepen
 - success criteria
 - BDD acceptance scenarios
 - forbidden actions
+- feature-list mapping
+- round-close checklist
+- progress-log requirements
 - task claim and completion record requirements
 
 When this skill produces execution requirements, include:

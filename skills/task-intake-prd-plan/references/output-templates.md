@@ -92,6 +92,124 @@ Scenario: <场景名称>
 ## 14. 结果定义
 ```
 
+## Task Package Directory Skeleton
+
+Use this layout when the work needs multi-round execution, agent handoff, auditability, or explicit process logging.
+
+```text
+docs/tasks/<task-name>-<YYYYMMDD>/
+  prd.md
+  feature_list.json
+  progress.md
+  evidence/
+    screenshots/
+    logs/
+```
+
+If the repo has a stronger document naming convention, keep that convention and place `feature_list.json` and `progress.md` next to the task document or in a clearly linked directory.
+
+## feature_list.json Skeleton
+
+Every executable feature starts as `passes: false`. Set it to `true` only after the corresponding user-path test has run and evidence is recorded.
+
+```json
+[
+  {
+    "id": "F001",
+    "feature": "<功能描述>",
+    "user_steps": [
+      "<用户第一步做什么>",
+      "<用户第二步做什么>"
+    ],
+    "acceptance": [
+      "<怎么验收>",
+      "<看到什么算通过>"
+    ],
+    "passes": false,
+    "evidence": [],
+    "notes": ""
+  }
+]
+```
+
+Rules:
+
+- Each item must contain a feature description, user operation steps, acceptance method, and `passes: false`.
+- Do not change `passes` to `true` without a user-path test and linked evidence.
+- Keep failed, blocked, or unverified items at `passes: false`.
+- Use `notes` to explain blockers, partial completion, or remaining risk.
+
+## progress.md Skeleton
+
+Append one round section at the end of every development execution round. Do not rewrite previous rounds except to fix obvious typos.
+
+```md
+# <Title> Progress
+
+用途：让下一轮 agent 不问人也能继续。
+
+## Current State
+
+- Status: <planning / in-progress / blocked / complete>
+- Active branch: `<branch>`
+- Latest commit: `<hash or none>`
+- Feature list: `feature_list.json`
+
+## Round <N> - <YYYY-MM-DD HH:mm>
+
+### 本轮完成了什么
+
+### 修改了哪些文件
+
+### 测试了什么
+
+### 证据在哪里
+
+- Screenshots:
+- Logs:
+- Commands:
+
+### 还剩什么
+
+### 未说明 / 未解决的失败项
+
+### 下轮建议从哪里继续
+
+### Git 状态
+
+- Commit: `<hash>`
+- git status: clean / not clean
+```
+
+## Main Agent Audit Skeleton
+
+Append this to `progress.md` after code review / integration review for multi-agent or handoff work.
+
+```md
+## Main Agent Audit - <YYYY-MM-DD HH:mm>
+
+### 审计结果
+
+通过 / 不通过
+
+### 检查项
+
+- feature_list.json 是否真实更新：通过 / 不通过
+- 每个 passes:true 是否有测试证据：通过 / 不通过
+- progress.md 是否能让下一轮接手：通过 / 不通过
+- 测试截图 / 日志 / 命令证据是否存在：通过 / 不通过
+- 是否存在未说明的失败项：通过 / 不通过
+- git commit 是否存在：通过 / 不通过
+- git status 是否干净：通过 / 不通过
+- 下一轮 Agent 能否不问人直接继续：通过 / 不通过
+
+### 发现的问题
+
+### 修复动作
+
+### 下一轮建议
+```
+
 ## Process Log Skeleton
 
 ```md

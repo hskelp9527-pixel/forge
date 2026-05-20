@@ -1,0 +1,4 @@
+interface:
+  display_name: "Task PRD Plan"
+  short_description: "先确认需求、扫描代码、复述方案与验收，再决定写 PRD 或开发"
+  default_prompt: "Use $task-intake-prd-plan to confirm requirements, scan related code, restate the solution with BDD acceptance scenarios and forbidden actions, then recommend whether to write a PRD or start development."

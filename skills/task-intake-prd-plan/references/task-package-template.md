@@ -39,6 +39,12 @@ Use this format when restating work to the user or writing handoff-ready task se
 - <deliverable 2>
 - <deliverable 3>
 
+feature_list.json 映射：
+
+- Feature ID: `<F001>`
+- 初始状态必须是 `passes: false`
+- 只有完成对应用户路径测试并记录证据后，才能改为 `passes: true`
+
 接手前必须复述并等待确认：
 
 - 本次任务要做什么
@@ -61,11 +67,22 @@ Scenario: <scenario name>
 
 - <observable success condition 1>
 - <observable success condition 2>
+- `feature_list.json` 中对应 feature 的状态真实反映测试结果
+- `progress.md` 已追加本轮完成、修改文件、测试、证据、剩余工作和下一轮建议
 
 禁止执行项：
 
 - <forbidden action 1>
 - <forbidden action 2>
+
+每轮收工四件事：
+
+1. 跑一次本任务涉及的用户路径测试。
+2. 更新 `progress.md`。
+3. 提交 git commit。
+4. 确认 `git status` 干净。
+
+如果任一项无法完成，必须在 `progress.md` 写明原因、剩余风险、下一轮处理建议，并保持未验证 feature 的 `passes: false`。
 
 领取与完成记录：
 
@@ -84,4 +101,8 @@ A task package is not complete if it only contains feature names. It must explai
 - what “done” actually means
 - how the user can verify it
 - what the agent must not do
+- which `feature_list.json` item it maps to
+- what user-path test can turn `passes` from `false` to `true`
+- where evidence should be saved
 - how task claim and completion are recorded
+- what the next agent should read first if the round stops here
