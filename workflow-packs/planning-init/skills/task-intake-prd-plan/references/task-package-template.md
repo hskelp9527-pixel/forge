@@ -5,6 +5,37 @@ Use this format when restating work to the user or writing handoff-ready task se
 ```md
 #### 任务：<Task Name>
 
+用户描述、Agent 反馈与换路思考：
+
+用户原始描述：
+
+- <忠实记录用户提出的目标、约束和明确要求>
+
+Agent 理解：
+
+- <用 agent 自己的话复述目标、成功标准、影响范围和隐含意图>
+
+Agent 反馈：
+
+| 类型 | 反馈内容 | 对用户的影响 | 建议采纳状态 |
+| --- | --- | --- | --- |
+| 建议 / 提醒 / 风险 / 待确认 / 换个思路 | <具体反馈> | <为什么用户需要知道> | 建议采纳 / 暂不采纳 / 待用户决定 |
+
+换路思考：
+
+| 路径 | 核心思路 | 和用户原始思路的差异 | 适用条件 | 取舍 |
+| --- | --- | --- | --- | --- |
+| 原始路径 | <沿用户原始描述推进> | <基准路径> | <什么时候适合> | <代价和风险> |
+| 换路 A | <另一种解决问题的方式> | <差异> | <什么时候适合> | <代价和风险> |
+
+如果最终仍建议使用原始路径，必须说明被比较过的替代路径为什么不如原始路径。
+
+用户决定记录：
+
+- 已采纳：
+- 暂不采纳：
+- 待确认：
+
 背景：
 
 - <what current problem or confusion exists>
@@ -50,7 +81,9 @@ feature_list.json 映射：
 - 本次任务要做什么
 - 本次任务不做什么
 - 验收条件
+- 用户已确认的质量模式
 - 禁止执行项
+- 哪些 Agent 建议或换路思考已经被用户确认采纳，哪些只是上一轮 agent 的提醒
 
 如果用户没有认可复述要求和验收条件，继续确认，不得开发。
 
@@ -62,6 +95,16 @@ Scenario: <scenario name>
   When <action>
   Then <observable result>
 ```
+
+质量模式建议：
+
+| 模式 | 是否推荐 | 原因 | Token / 质量取舍 | 用户确认状态 |
+| --- | --- | --- | --- | --- |
+| 轻量验证 | 是 / 否 | <适合小改动、低风险、可回滚> | <省 token，但覆盖较浅> | 待确认 / 已确认 / 不采用 |
+| 关键路径 TDD | 是 / 否 | <适合中型任务或核心路径> | <只在高价值路径消耗 token> | 待确认 / 已确认 / 不采用 |
+| 完整 TDD | 是 / 否 | <适合高风险、多模块、权限/资金/数据损失> | <质量最高，但 token 和时间成本最高> | 待确认 / 已确认 / 不采用 |
+
+BDD 验收场景必须先定义；TDD 是否执行由用户确认质量模式后决定。接手 agent 不得把未确认的 TDD 建议当成强制要求。
 
 完成标准：
 
@@ -97,6 +140,10 @@ A task package is not complete if it only contains feature names. It must explai
 
 - why the task exists
 - why it matters
+- what the user said and what the agent added as feedback
+- what alternate solution frames were considered
+- which agent suggestions the user accepted, rejected, or left undecided
+- which quality mode the user confirmed and what verification that implies
 - where to look first
 - what “done” actually means
 - how the user can verify it

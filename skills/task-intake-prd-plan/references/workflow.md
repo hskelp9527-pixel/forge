@@ -58,10 +58,46 @@ After each round, summarize:
 - still open
 - recommended default
 
-## 5. Solution + BDD Restatement Gate
+## 5. Requirement Feedback and Alternative Thinking Layer
+
+Before writing docs or developing, do not stop at `需求输入摘要`. Produce `需求输入、Agent 反馈与换路思考` so the user sees both their own description and the agent's judgment.
+
+Required structure:
+
+- `用户原始描述`: faithful summary of the user's stated goal and constraints
+- `Agent 理解`: agent restatement of goal, success criteria, affected area, and likely intent
+- `Agent 反馈`: 3-7 items labeled `建议`, `提醒`, `风险`, `待确认`, or `换个思路`
+- `换路思考`: 1-3 alternative solution frames that challenge the user's first implementation path
+- `建议采纳状态`: `建议采纳`, `暂不采纳`, or `待用户决定`
+
+Good feedback items:
+
+- expose missing context, contradictions, or hidden assumptions
+- point out user-impact, data, permission, compatibility, cost, or validation risk
+- suggest a simpler or safer path when the user's initial approach is over-scoped
+- propose another way to solve the real problem, not just whether to do the requested work
+- identify which items must be confirmed before implementation
+
+Good alternative-thinking frames:
+
+- smaller MVP first, then expand after evidence
+- workflow/process change instead of product feature
+- automation or rule configuration instead of manual UI
+- validation/prototype before full build
+- reuse or parameterize existing capability instead of creating a new module
+- operational playbook or admin policy instead of code change
+
+Do not inflate this into a long consulting report. If no meaningful issue exists, write `未发现需要改变方案的关键风险或反对意见`.
+
+Do not leave `换路思考` empty. If the user's route is still best, state the strongest alternate path considered and why it loses.
+
+Only ask the user about feedback that changes scope, cost, user experience, data risk, permission behavior, or acceptance criteria. Keep minor advice as visible recommendations that the user may ignore.
+
+## 6. Solution + BDD Restatement Gate
 
 Before writing docs or developing, restate:
 
+- user-approved requirements, separated from agent suggestions
 - total number of development tasks
 - each task name
 - each task purpose
@@ -70,12 +106,21 @@ Before writing docs or developing, restate:
 - what is not included
 - recommended next stage: write PRD, start development, or continue clarification
 - 2-5 BDD scenarios in Given / When / Then form
+- recommended quality mode: `轻量验证`, `关键路径 TDD`, or `完整 TDD`, with the reason and token/quality tradeoff
 - acceptance criteria the user can judge without reading code
 - forbidden actions
 
 Do not move forward until the user accepts the restatement. If the user rejects or modifies it, revise and restate.
 
-## 6. Stage Recommendation
+BDD is always part of requirement confirmation. TDD is not always mandatory; it becomes mandatory only after the user confirms the recommended quality mode.
+
+Quality mode guidance:
+
+- `轻量验证`: small, reversible, low-risk work; use focused smoke/user-path checks without formal red-green TDD
+- `关键路径 TDD`: medium task or important regression risk; apply TDD only to core logic, permissions, data transforms, API contracts, or fragile paths
+- `完整 TDD`: high-risk or multi-module work involving payment, credits, permissions, data loss, security, migrations, or broad shared behavior
+
+## 7. Stage Recommendation
 
 Recommend PRD / plan when:
 
@@ -95,7 +140,7 @@ Recommend more clarification when:
 - user-facing behavior cannot be inferred from code or docs
 - the acceptance scenarios are still vague
 
-## 7. Documentation Naming
+## 8. Documentation Naming
 
 Unless a repo-local convention overrides this, name new planning documents as:
 
@@ -106,7 +151,7 @@ Examples:
 - `newchinab2c-ai-video-extension-20260511.md`
 - `chinab2c-image-url-history-20260511.md`
 
-## 8. Documentation Order
+## 9. Documentation Order
 
 Preferred order:
 
@@ -116,7 +161,7 @@ Preferred order:
 4. create `progress.md` when the work is executable, multi-round, or handoff-oriented
 5. write the process log
 
-## 9. Task Package Mode
+## 10. Task Package Mode
 
 Use task package mode when the task needs durable execution or future-agent handoff.
 
@@ -152,19 +197,19 @@ All items start as `passes: false`. Only change an item to `passes: true` after 
 - where the next agent should continue
 - commit hash and clean / dirty git status
 
-## 10. Agent Handoff Rules
+## 11. Agent Handoff Rules
 
 Every PRD / plan intended for execution must tell the receiving agent to:
 
 - open the document first
 - scan the referenced code files independently before choosing implementation details
-- restate work plan, acceptance criteria, and forbidden actions to the user
+- restate work plan, acceptance criteria, forbidden actions, and which earlier agent suggestions were user-approved to the user
 - wait if the user has not accepted the restatement
 - record task claim and completion status
 - keep `feature_list.json` and `progress.md` current
 - complete the round-close checklist before handoff
 
-## 11. Development Round-Close Checklist
+## 12. Development Round-Close Checklist
 
 Before ending a development execution round, the executing agent must:
 
@@ -175,7 +220,7 @@ Before ending a development execution round, the executing agent must:
 
 This checklist applies to development execution rounds, not pure clarification or PRD-only rounds. If any item is blocked, explain the blocker, remaining risk, and next action in `progress.md`; keep unverified features at `passes: false`.
 
-## 12. Main Agent Audit
+## 13. Main Agent Audit
 
 For multi-agent or handoff work, the main agent review must check:
 
@@ -191,11 +236,12 @@ Write the audit result back to `progress.md`.
 
 The user should be asked to confirm workflow and acceptance, not unnecessary low-level implementation details.
 
-## 13. Planning Quality Bar
+## 14. Planning Quality Bar
 
 A good plan does all of these:
 
 - reflects actual codebase facts
+- separates the user's description from agent understanding, feedback, and suggestion status
 - explains why, not just what
 - highlights user-facing impact
 - makes task boundaries clear

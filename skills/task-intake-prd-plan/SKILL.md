@@ -9,6 +9,8 @@ description: Requirement confirmation and auditable task-package workflow for re
 
 Use this skill to turn a fuzzy or high-impact codebase request into a confirmed, executable, auditable task package before implementation starts. The default job is not "write a PRD"; the default job is to make the requirement clear enough that the user can decide whether the current stage should produce a PRD, create a handoff-ready task package, or proceed to development.
 
+Do not treat the user's description as the whole requirement. Every intake must separate what the user said from what the agent thinks: the agent's understanding, feedback, suggestions, alternative ways to think about the problem, reminders, risks, and open questions must be visible before anything becomes executable.
+
 When the work needs multi-round execution, future-agent handoff, or durable review, this skill must produce a task package that includes:
 
 - `prd.md` or the repo-standard PRD / development plan document
@@ -30,7 +32,23 @@ If scope, counting rules, permissions, ownership, rollout, or output expectation
 - unresolved decisions
 - your current default recommendation
 
-4. Restate the solution and BDD acceptance scenarios.
+4. Add agent feedback and alternative thinking to the user's description.
+Before restating the solution, output a `需求输入、Agent 反馈与换路思考` section. It must include:
+- `用户原始描述`: faithful summary of the user's stated goal and constraints
+- `Agent 理解`: the agent's own restatement of goal, success criteria, affected area, and likely intent
+- `Agent 反馈`: 3-7 concrete items labeled `建议`, `提醒`, `风险`, `待确认`, or `换个思路`
+- `换路思考`: 1-3 alternative solution frames that do not merely accept the user's first implementation path
+- `建议采纳状态`: `建议采纳`, `暂不采纳`, or `待用户决定`
+
+Agent feedback must surface missing context, contradictions, hidden risks, over-scoped work, simpler alternatives, user-impact concerns, validation gaps, and genuinely different ways to solve the same underlying problem. Do not stop at "whether to do it"; include "could this be solved from another angle?" Examples include smaller MVP slices, process changes instead of features, automation instead of UI, validation-before-build, config/rules instead of hardcoded behavior, or operational playbooks instead of product changes.
+
+The `换路思考` section must compare the user's likely path against at least one alternate path. If there is no better alternate path, explicitly write why the user's path is still the strongest route. Do not leave the section empty.
+
+If there is no meaningful objection or improvement, explicitly write `未发现需要改变方案的关键风险或反对意见，但仍已检查是否存在更小、更稳或不同路径`.
+
+Do not present agent feedback as user-approved requirements. Only escalate a feedback item into a user question when it changes scope, cost, user experience, data risk, permission behavior, or acceptance criteria.
+
+5. Restate the solution and BDD acceptance scenarios.
 Before writing PRD documents or starting development, restate the work back to the user. Include:
 - how many development tasks there are
 - what each task is meant to solve
@@ -38,11 +56,12 @@ Before writing PRD documents or starting development, restate the work back to t
 - which modules or systems it will affect
 - what is explicitly out of scope
 - 2-5 BDD-style Given / When / Then acceptance scenarios
+- recommended quality mode: `轻量验证`, `关键路径 TDD`, or `完整 TDD`
 - forbidden actions that the agent must not perform
 
 Wait for user approval. If the user does not accept the restated requirements, acceptance criteria, and forbidden actions, continue clarification and restate again.
 
-5. Recommend the next stage.
+6. Recommend the next stage.
 After the restatement is stable, tell the user which next stage is more suitable and why:
 - Write PRD / development plan when the work is multi-agent, multi-module, high-risk, or needs durable handoff.
 - Start development when the task is already narrow, reversible, and has clear acceptance scenarios.
@@ -50,7 +69,7 @@ After the restatement is stable, tell the user which next stage is more suitable
 
 Do not force a PRD when immediate development is the better user outcome. Do not start development when a PRD or handoff plan is needed.
 
-6. Write formal artifacts only after approval.
+7. Write formal artifacts only after approval.
 The usual outputs are:
 - PRD + development plan
 - feature tracking file (`feature_list.json`) for multi-round or handoff work
@@ -61,25 +80,31 @@ Use the templates in:
 - [references/output-templates.md](references/output-templates.md)
 - [references/task-package-template.md](references/task-package-template.md)
 
-7. Define execution requirements, not just features.
-If the plan is for future development, include the required delivery standard:
-- develop in TDD mode
-- define the failing check first
-- implement the smallest change to make it pass
-- verify with headful, headless, and smoke validation
+8. Define execution requirements, not just features.
+If the plan is for future development, include the recommended quality mode and wait for user confirmation before making it mandatory:
+- `轻量验证`: for small, low-risk, reversible changes; no formal TDD required, but still require focused smoke or user-path validation
+- `关键路径 TDD`: for medium-risk work; use TDD only on core business logic, permissions, data transforms, API contracts, or regression-prone paths
+- `完整 TDD`: for high-risk, multi-module, payment/credit/permission/data-loss/security flows; require failing checks before implementation across affected paths
+
+Always define BDD-style acceptance scenarios before development. BDD describes the user-visible success criteria; TDD is an optional execution discipline chosen after the user confirms the quality mode. Do not claim TDD unless a failing check was actually written and observed before implementation.
+
+For any selected quality mode, include the required delivery standard:
+- explain why this mode fits the task size, risk, and token budget
+- define required checks before execution
+- verify with the selected mix of headful, headless, and smoke validation
 - explain success in language a non-programmer can understand
 Use [references/verification-requirements.md](references/verification-requirements.md) when writing these sections.
 
-8. Require agent handoff discipline.
+9. Require agent handoff discipline.
 When a PRD, plan, or development instruction is intended for another agent, explicitly require the receiving agent to:
 - open the document, then independently scan the relevant code files before deciding how to implement
-- restate the work plan, acceptance criteria, and forbidden actions before coding
+- restate the work plan, acceptance criteria, forbidden actions, and which earlier agent suggestions were user-approved before coding
 - wait for user approval if the user has not accepted that restatement
 - record task claim and completion status, including agent name, task name, branch, start time, completion time, and result
 - keep `feature_list.json` and `progress.md` current during execution
 - complete the round-close checklist before handing off
 
-9. Use task package mode for durable execution.
+10. Use task package mode for durable execution.
 Use task package mode when the request is multi-feature, multi-agent, multi-round, high-risk, likely to be resumed later, or explicitly asks for PRD / plan / process log / agent handoff. Prefer a directory such as:
 
 `docs/tasks/<task-name>-<YYYYMMDD>/`
@@ -94,7 +119,7 @@ The package should contain:
 
 If the repo already has a stronger planning-document convention, follow the repo convention but still require `feature_list.json` and `progress.md` next to the task document or in a clearly linked task package directory.
 
-10. Require `feature_list.json` for executable task packages.
+11. Require `feature_list.json` for executable task packages.
 Use `feature_list.json` to split work into user-verifiable feature items. Each item must include:
 
 - function / feature description
@@ -104,7 +129,7 @@ Use `feature_list.json` to split work into user-verifiable feature items. Each i
 
 All feature items start with `passes: false`. An agent may set `passes` to `true` only after running the corresponding user-path test and recording evidence. Failed or unverified items must remain `false` with a note explaining what is missing.
 
-11. Require `progress.md` for every execution round.
+12. Require `progress.md` for every execution round.
 At the end of each execution round, append to `progress.md`:
 
 - what this round completed
@@ -118,7 +143,7 @@ At the end of each execution round, append to `progress.md`:
 
 `progress.md` must let the next agent continue without asking the user to reconstruct context.
 
-12. Enforce the development round-close checklist.
+13. Enforce the development round-close checklist.
 Before ending any development execution round, the executing agent must:
 
 1. run at least one user-path test for the affected flow
@@ -128,7 +153,7 @@ Before ending any development execution round, the executing agent must:
 
 This checklist applies to development execution rounds, not to pure clarification-only or PRD-only rounds. If a round cannot satisfy an item, the agent must explain the blocker in `progress.md`, keep affected `feature_list.json` items at `passes: false`, and state the remaining risk.
 
-13. Require main-agent audit.
+14. Require main-agent audit.
 For multi-agent or handoff work, the main agent's review must audit more than the code diff. It must check:
 
 - whether `feature_list.json` was truthfully updated
@@ -146,6 +171,8 @@ Write the audit result back to `progress.md`.
 
 - Do not skip code inspection for high-impact or multi-module tasks.
 - Do not silently choose one interpretation when a requirement boundary is unclear.
+- Do not write a requirement intake that only repeats the user's description. Include agent understanding, feedback, and suggestion status.
+- Do not turn agent suggestions into requirements unless the user accepted them.
 - Do not generate formal plan documents before the user approves the restated tasks.
 - Do not start development before the user accepts the agent's restated requirements, acceptance criteria, and forbidden actions.
 - Do not make the user review unnecessary low-level implementation details; expose flow, acceptance criteria, risks, and forbidden actions.
@@ -160,6 +187,7 @@ Write the audit result back to `progress.md`.
 ## Output Standard
 
 When this skill produces task packages for another agent, make each task independently understandable. Each task must explain:
+- user description and agent feedback, with user-approved requirements separated from agent suggestions
 - background
 - why the work exists
 - development significance
@@ -174,7 +202,7 @@ When this skill produces task packages for another agent, make each task indepen
 - task claim and completion record requirements
 
 When this skill produces execution requirements, include:
-- TDD expectation
+- recommended quality mode and whether the user confirmed it
 - required headful validation
 - required headless validation
 - required smoke validation
