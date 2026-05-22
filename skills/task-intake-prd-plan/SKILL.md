@@ -18,6 +18,22 @@ When the work needs multi-round execution, future-agent handoff, or durable revi
 - `progress.md` for round-by-round continuation notes
 - an optional `evidence/` directory for screenshots, logs, and command outputs
 
+
+## Superpower Brainstorming Bridge
+
+If the standalone `superpower-brainstorming` skill is installed and the user explicitly asks for `Superpower:Brainstorming`, `头脑风暴`, `brainstorm`, multi-approach exploration, or idea shaping before PRD/task planning, run a lightweight brainstorming preflight before the normal intake workflow.
+
+Use this bridge as an upstream thinking phase, not as a replacement for this skill:
+
+1. Explore the project context first, then ask clarifying questions one at a time when the answer changes scope, UX, data risk, cost, or acceptance criteria.
+2. Present 2-3 approaches with trade-offs and a recommendation before freezing requirements.
+3. Present the chosen design or decision package and get user approval before writing formal task artifacts or developing.
+4. When the repository has a stronger document convention, write the approved design into the repo task package / PRD location instead of the default `docs/superpowers/specs/` path.
+5. Do not hand off to `$superpower-writing-plans` unless that skill is actually installed and the user wants the full Superpower chain. In this project, the default next step after approved brainstorming is this skill's normal PRD / `feature_list.json` / `progress.md` task-package flow.
+6. Keep this bridge proportional: for small reversible tasks, the brainstorming output can be a short `需求输入、Agent 反馈与换路思考` section; for medium or multi-agent tasks, preserve the accepted brainstorming decisions in `prd.md` and link them from `progress.md`.
+
+This bridge must not weaken the hard rules below: no implementation before approved requirements, no formal task package before approval, and no `passes: true` without evidence.
+
 ## Workflow
 
 1. Read repo rules and output constraints first.
