@@ -20,4 +20,4 @@ Old project-specific skill folders, obsolete workflow packs, and visible `*-pack
 
 ## Install
 
-See `skills/forge-system/README.md`.
+See `skills/README.md`.

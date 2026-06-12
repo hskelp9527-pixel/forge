@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SKILLS_DIR="$ROOT_DIR/skills"
 
 fail() {
@@ -9,15 +9,15 @@ fail() {
   exit 1
 }
 
-for skill in forge-system forge-init forge-task-plan forge-deep-prd forge-startup forge-ai-flow forge-ship; do
+for skill in forge-init forge-task-plan forge-deep-prd forge-startup forge-ai-flow forge-ship; do
   file="$SKILLS_DIR/$skill/SKILL.md"
   test -f "$file" || fail "missing $file"
   grep -q "^name: $skill$" "$file" || fail "bad or missing name for $skill"
   grep -q "^description: " "$file" || fail "missing description for $skill"
 done
 
-test -f "$SKILLS_DIR/forge-system/RESOLVER.md" || fail "missing forge-system/RESOLVER.md"
-test -f "$SKILLS_DIR/forge-system/README.md" || fail "missing forge-system/README.md"
+test -f "$SKILLS_DIR/RESOLVER.md" || fail "missing skills/RESOLVER.md"
+test -f "$SKILLS_DIR/README.md" || fail "missing skills/README.md"
 test -f "$SKILLS_DIR/forge-task-plan/references/workflow.md" || fail "missing forge-task-plan references"
 test -f "$SKILLS_DIR/forge-startup/templates/init.sh" || fail "missing forge-startup template"
 
@@ -27,6 +27,8 @@ done
 
 PACK_DIR_NAME="forge-system""-pack"
 test ! -d "$SKILLS_DIR/$PACK_DIR_NAME" || fail "visible $PACK_DIR_NAME directory must not exist"
+ROUTER_DIR_NAME="forge-system"
+test ! -d "$SKILLS_DIR/$ROUTER_DIR_NAME" || fail "visible $ROUTER_DIR_NAME skill directory must not exist"
 
 legacy_pattern="$(
   printf '%s|' "rhy-project""-system" \
@@ -42,9 +44,9 @@ legacy_pattern="$(
 )"
 legacy_pattern="${legacy_pattern%|}"
 
-if grep -R -nE "$legacy_pattern" "$SKILLS_DIR" --exclude='verify-skills.sh' >/tmp/forge-skills-verify-grep 2>/dev/null; then
+if grep -R -nE "$legacy_pattern" "$SKILLS_DIR" "$ROOT_DIR/AGENTS.md" --exclude='verify-forge-skills.sh' >/tmp/forge-skills-verify-grep 2>/dev/null; then
   cat /tmp/forge-skills-verify-grep >&2
   fail "legacy names or visible pack references found"
 fi
 
-printf '[ok] forge standalone skills verified\n'
+printf '[ok] forge visible skills verified\n'

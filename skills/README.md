@@ -6,7 +6,6 @@ Forge is a personal workflow skill set for product thinking, project setup, task
 
 | Category | Skill | Use when |
 | --- | --- | --- |
-| Router | `forge-system` | You are unsure which Forge skill should handle the request. |
 | Project rules | `forge-init` | A repo needs `AGENTS.md`, docs taxonomy, or task-package rules. |
 | Product PRD | `forge-deep-prd` | A new product, major module, business line, competitor analysis, or product model needs deep thinking. |
 | Task package | `forge-task-plan` | A requirement needs PRD, `feature_list.json`, `progress.md`, handoff, or approval before coding. |
@@ -37,10 +36,10 @@ Invoke with slash commands if your Claude Code setup exposes installed skills as
 
 ## Routing
 
-Read `RESOLVER.md` when a request matches more than one skill.
+Read `RESOLVER.md` when a request matches more than one skill. The router is documentation, not a visible skill, so `/forge` shows only six usable Forge skills.
 
 ## Verify
 
 ```bash
-bash skills/forge-system/scripts/verify-skills.sh
+bash scripts/verify-forge-skills.sh
 ```
