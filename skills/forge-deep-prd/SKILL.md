@@ -11,6 +11,6 @@ Do not use this skill for ordinary bug fixes, small feature changes, deployment,
 
 Load the module:
 
-`skills/forge-system-pack/references/forge-deep-prd.md`
+`references/forge-deep-prd.md`
 
 Then follow it. After the deep PRD is approved, hand execution back to `forge-task-plan` to create `feature_list.json`, `progress.md`, and an implementation-ready task package.

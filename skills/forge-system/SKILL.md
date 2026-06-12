@@ -5,7 +5,7 @@ description: Forge workflow system. Use when choosing which Forge skill to invok
 
 # Forge System
 
-This is the Forge workflow index skill. Keep this file thin. Load the referenced module only when the task needs it.
+This is the Forge workflow index skill. Keep this file thin. Route to the matching standalone skill only when the task needs it.
 
 Core idea:
 
@@ -14,18 +14,18 @@ Core idea:
 - Project-local `AGENTS.md`: point to the right documents, not store every lesson.
 - `docs/tasks/`: executable handoff packages.
 
-## Six Capability Skills
+## Standalone Skills
 
-This package has six capability skills. `forge-system` is only the index/router and is not counted as a capability skill.
+Forge is installed as visible standalone skills. `forge-system` is the index/router; the six capability skills sit next to it as separate skill directories.
 
 | Need | Use | Load |
 | --- | --- | --- |
-| Project rules, docs taxonomy, AGENTS setup | `forge-init` | `references/forge-init.md` |
-| PRD, requirement intake, development package, handoff | `forge-task-plan` | `references/forge-task-plan.md` |
-| Full product PRD from zero-to-one product thinking | `forge-deep-prd` | `references/forge-deep-prd.md` |
-| Startup scan, local init script, dependency/env/health checks | `forge-startup` | `references/forge-startup.md` |
-| AI product workflow stage boundaries and provider verification | `forge-ai-flow` | `references/forge-ai-flow.md` |
-| Commit, push to `jason`, code review, PR, merge to `main` | `forge-ship` | `references/forge-ship.md` |
+| Project rules, docs taxonomy, AGENTS setup | `forge-init` | `../forge-init/SKILL.md` |
+| PRD, requirement intake, development package, handoff | `forge-task-plan` | `../forge-task-plan/SKILL.md` |
+| Full product PRD from zero-to-one product thinking | `forge-deep-prd` | `../forge-deep-prd/SKILL.md` |
+| Startup scan, local init script, dependency/env/health checks | `forge-startup` | `../forge-startup/SKILL.md` |
+| AI product workflow stage boundaries and provider verification | `forge-ai-flow` | `../forge-ai-flow/SKILL.md` |
+| Commit, push to `jason`, code review, PR, merge to `main` | `forge-ship` | `../forge-ship/SKILL.md` |
 
 ## Routing Rules
 

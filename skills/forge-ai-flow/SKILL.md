@@ -11,7 +11,7 @@ This skill does not own PRD/task-package structure. Use `forge-task-plan` for ta
 
 Load the module:
 
-`skills/forge-system-pack/references/forge-ai-flow.md`
+`references/forge-ai-flow.md`
 
 Then follow it. If the repo is specifically `newchinab2c` and the user mentions A+ 页面生成、卖点图生成、旗舰店设计、说明书设计、品牌助手 or related exact handles, also load:
 

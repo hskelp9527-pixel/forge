@@ -9,7 +9,7 @@ Use this skill when shipping code to a remote repository.
 
 Load the module:
 
-`skills/forge-system-pack/references/forge-ship.md`
+`references/forge-ship.md`
 
 Current standard:
 

@@ -9,10 +9,10 @@ Use this skill to create or update a project-local `init.sh` for repeatable loca
 
 Load the module:
 
-`skills/forge-system-pack/references/forge-startup.md`
+`references/forge-startup.md`
 
 Then follow it. If a repo already has `init.sh`, patch it. If no script exists, generate the smallest safe script that fits the repo scan.
 
 For a generic starting template, reuse:
 
-`skills/forge-system-pack/capabilities/forge-startup/templates/init.sh`
+`templates/init.sh`

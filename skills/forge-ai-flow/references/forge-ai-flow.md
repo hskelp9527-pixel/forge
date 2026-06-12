@@ -82,4 +82,4 @@ Examples of overlay content:
 
 For direct invocation use:
 
-`skills/forge-system-pack/capabilities/forge-ai-flow/SKILL.md`
+`skills/forge-ai-flow/SKILL.md`

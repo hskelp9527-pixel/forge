@@ -121,4 +121,4 @@ Include:
 
 For direct invocation use:
 
-`skills/forge-system-pack/capabilities/forge-ship/SKILL.md`
+`skills/forge-ship/SKILL.md`

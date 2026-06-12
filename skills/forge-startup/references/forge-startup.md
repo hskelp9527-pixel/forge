@@ -43,4 +43,4 @@ Create or maintain a safe `init.sh` that can:
 
 For direct invocation use:
 
-`skills/forge-system-pack/capabilities/forge-startup/SKILL.md`
+`skills/forge-startup/SKILL.md`
