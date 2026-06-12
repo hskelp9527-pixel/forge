@@ -1,11 +1,11 @@
 ---
-name: rhy-project-system
-description: Personal project operating-system skill for Rhy/Jimm. Use when initializing a project, setting AGENTS.md, organizing docs, choosing task package workflow, creating PRD/feature_list/progress handoff packages, or deciding which project workflow skill to invoke.
+name: forge-system
+description: Forge workflow system. Use when choosing which Forge skill to invoke for project initialization, deep product PRD, task planning, startup checks, AI workflow boundaries, or ship/PR flow.
 ---
 
-# Rhy Project System
+# Forge System
 
-This is the personal project-workflow index skill. Keep this file thin. Load the referenced module only when the task needs it.
+This is the Forge workflow index skill. Keep this file thin. Load the referenced module only when the task needs it.
 
 Core idea:
 
@@ -14,17 +14,18 @@ Core idea:
 - Project-local `AGENTS.md`: point to the right documents, not store every lesson.
 - `docs/tasks/`: executable handoff packages.
 
-## Five Capability Skills
+## Six Capability Skills
 
-This package has five capability skills. `rhy-project-system` is only the index/router and is not counted as a capability skill.
+This package has six capability skills. `forge-system` is only the index/router and is not counted as a capability skill.
 
 | Need | Use | Load |
 | --- | --- | --- |
-| Project rules, docs taxonomy, AGENTS setup | `project-init-doc-rules` | `references/project-init-docs.md` |
-| PRD, requirement intake, development package, handoff | `task-intake-prd-plan` | `references/task-intake-plan.md` |
-| Startup scan, local init script, dependency/env/health checks | `project-startup-check` | `references/project-startup-check.md` |
-| AI product workflow stage boundaries and provider verification | `ai-product-workflow-intake` | `references/ai-product-workflow-intake.md` |
-| Commit, push to `jason`, code review, PR, merge to `main` | `project-ship-pr` | `references/project-ship-pr.md` |
+| Project rules, docs taxonomy, AGENTS setup | `forge-init` | `references/forge-init.md` |
+| PRD, requirement intake, development package, handoff | `forge-task-plan` | `references/forge-task-plan.md` |
+| Full product PRD from zero-to-one product thinking | `forge-deep-prd` | `references/forge-deep-prd.md` |
+| Startup scan, local init script, dependency/env/health checks | `forge-startup` | `references/forge-startup.md` |
+| AI product workflow stage boundaries and provider verification | `forge-ai-flow` | `references/forge-ai-flow.md` |
+| Commit, push to `jason`, code review, PR, merge to `main` | `forge-ship` | `references/forge-ship.md` |
 
 ## Routing Rules
 
@@ -47,7 +48,18 @@ Use Task Intake Plan when the user says:
 - feature_list / progress
 - 我确认后再开发
 
-Use Project Startup Check when the user says:
+Use Deep PRD when the user says:
+
+- 深度 PRD
+- 完整 PRD
+- 产品方案
+- 从 0 到 1
+- 竞品分析
+- 用户画像
+- 商业化
+- 新产品 / 新业务线 / 新大模块
+
+Use Forge Startup when the user says:
 
 - 重启服务
 - 本地启动
@@ -55,14 +67,14 @@ Use Project Startup Check when the user says:
 - 开工检查
 - 扫描项目能不能跑
 
-Use AI Product Workflow Intake when the user says:
+Use Forge AI Flow when the user says:
 
 - AI 工作流
 - 阶段边界
 - 真实 provider 验证
 - 不要把业务流程做散
 
-Use Project Ship PR when the user says:
+Use Forge Ship when the user says:
 
 - 推送远程
 - 上传代码
@@ -74,10 +86,11 @@ Use Project Ship PR when the user says:
 If both apply, run in this order:
 
 1. Project Init Docs: establish project rules and docs taxonomy.
-2. Task Intake Plan: create the executable task package when planning or handoff is needed.
-3. AI Product Workflow Intake: add AI workflow stage boundaries only when the task is an AI product flow.
-4. Project Startup Check: verify local start path when the work requires runtime proof.
-5. Project Ship PR: only after validation and explicit user approval to push.
+2. Deep PRD: clarify zero-to-one product direction when product shape is still open.
+3. Task Intake Plan: create the executable task package when planning or handoff is needed.
+4. Forge AI Flow: add AI workflow stage boundaries only when the task is an AI product flow.
+5. Forge Startup: verify local start path when the work requires runtime proof.
+6. Forge Ship: only after validation and explicit user approval to push.
 
 ## Project Customization
 

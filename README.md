@@ -1,18 +1,23 @@
 # Workflow Me
 
-Reusable Codex workflow skills for Rhy/Jimm.
+Reusable workflow skills for Codex and Claude.
 
 ## Current Pack
 
-- `skills/rhy-project-system-pack/`: personal project workflow system.
+- `skills/forge-system-pack/`: Forge workflow system.
 
-This pack uses one thin entry skill plus five capability skills:
+Forge uses one thin router plus six capability skills:
 
-- `rhy-project-system`: index and router.
-- `project-init-doc-rules`: project rules, `AGENTS.md`, and docs taxonomy.
-- `task-intake-prd-plan`: PRD, task package, `feature_list.json`, and `progress.md`.
-- `project-startup-check`: local startup scan and reusable `init.sh`.
-- `ai-product-workflow-intake`: AI product workflow stage boundaries and provider verification.
-- `project-ship-pr`: push to `jason`, code review, PR, then merge to `main`.
+- `forge-system`: routing entry and pack index.
+- `forge-init`: project rules, `AGENTS.md`, and docs taxonomy.
+- `forge-task-plan`: PRD, task package, `feature_list.json`, and `progress.md`.
+- `forge-deep-prd`: deep product PRD mode for zero-to-one products or major modules.
+- `forge-startup`: local startup scan, dependency/env checks, and reusable `init.sh`.
+- `forge-ai-flow`: AI product workflow stage boundaries and provider verification.
+- `forge-ship`: push, review, PR, and merge workflow.
 
-Old project-specific skill folders and obsolete workflow packs have been removed from this repository. Project-specific behavior should live in each project's own `AGENTS.md`, docs, or overlay package.
+Old project-specific skill folders and obsolete workflow packs have been removed. Project-specific behavior should live in each project's own `AGENTS.md`, docs, or overlay package.
+
+## Install
+
+See `skills/forge-system-pack/README.md`.

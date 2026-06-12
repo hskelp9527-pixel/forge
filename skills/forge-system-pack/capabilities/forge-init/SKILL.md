@@ -1,11 +1,11 @@
 ---
-name: project-init-doc-rules
+name: forge-init
 description: Use when initializing a new project or cleaning up an existing repo's project rules, AGENTS.md, docs directory taxonomy, task package workflow, feature_list.json, progress.md, or handoff documentation rules. Helps establish concise project-local rules before coding.
 ---
 
-# Project Init Doc Rules
+# Forge Init
 
-This standalone skill is now part of the broader `rhy-project-system` skill family. Use it directly for project documentation initialization, or use `rhy-project-system` when the task may also need PRD / task-package routing.
+This standalone skill is now part of the broader `forge-system` skill family. Use it directly for project documentation initialization, or use `forge-system` when the task may also need PRD / task-package routing.
 
 Use this skill before coding when a repo needs project-level working rules, document storage rules, or handoff-ready task package conventions.
 
@@ -120,7 +120,7 @@ Set `passes: true` only after user-path validation with evidence.
 
 ## Intake Rule
 
-For medium or unclear work, use `task-intake-prd-plan` before implementation:
+For medium or unclear work, use `forge-task-plan` before implementation:
 
 1. Scan repo rules, docs, and relevant code.
 2. Restate user input, agent understanding, feedback, alternate paths, acceptance criteria, and forbidden actions.

@@ -1,10 +1,10 @@
-# AI Product Workflow Intake Module
+# Forge AI Flow Module
 
 Use this module only for AI product workflows that have multi-step generation, analysis, provider calls, user-editable artifacts, exports, or history.
 
 ## Value Assessment
 
-This module is generic and valuable when an AI product feature has multiple user-visible stages. Its task-package rules overlap with `task-intake-prd-plan`, so do not duplicate them here.
+This module is generic and valuable when an AI product feature has multiple user-visible stages. Its task-package rules overlap with `forge-task-plan`, so do not duplicate them here.
 
 ## Trigger
 
@@ -23,7 +23,7 @@ Use when the user mentions:
 Before coding, decide whether this module is actually needed:
 
 - If the task is ordinary CRUD, layout, startup, deploy, docs, or task planning, do not use this module.
-- If the task is only PRD/task-package creation, use `task-intake-prd-plan` instead.
+- If the task is only PRD/task-package creation, use `forge-task-plan` instead.
 - If the task is AI generation/analysis with multiple user-visible stages, use this module after the task package exists or after scope is clear.
 - If the repo has project-specific AI workflow rules, load those as an overlay.
 
@@ -82,4 +82,4 @@ Examples of overlay content:
 
 For direct invocation use:
 
-`skills/rhy-project-system-pack/capabilities/ai-product-workflow-intake/SKILL.md`
+`skills/forge-system-pack/capabilities/forge-ai-flow/SKILL.md`

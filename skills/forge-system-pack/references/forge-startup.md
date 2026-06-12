@@ -1,4 +1,4 @@
-# Project Startup Check Module
+# Forge Startup Module
 
 Use this module when a repo needs a repeatable startup scan or a project-local `init.sh`.
 
@@ -43,4 +43,4 @@ Create or maintain a safe `init.sh` that can:
 
 For direct invocation use:
 
-`skills/rhy-project-system-pack/capabilities/project-startup-check/SKILL.md`
+`skills/forge-system-pack/capabilities/forge-startup/SKILL.md`

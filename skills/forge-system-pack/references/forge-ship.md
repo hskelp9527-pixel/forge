@@ -1,4 +1,4 @@
-# Project Ship PR Module
+# Forge Ship Module
 
 Use this module for shipping code to a remote repository.
 
@@ -121,4 +121,4 @@ Include:
 
 For direct invocation use:
 
-`skills/rhy-project-system-pack/capabilities/project-ship-pr/SKILL.md`
+`skills/forge-system-pack/capabilities/forge-ship/SKILL.md`

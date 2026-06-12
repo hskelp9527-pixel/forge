@@ -1,15 +1,15 @@
 ---
-name: project-ship-pr
+name: forge-ship
 description: Generic Git shipping workflow for Rhy/Jimm projects. Use when the user asks to push, upload, sync, ship, publish, open PR, code review, merge to main, or deploy. Enforces repo scan first, scoped commit, push to remote branch jason, code review and PR, then merge to main only after approval.
 ---
 
-# Project Ship PR
+# Forge Ship
 
 Use this skill when shipping code to a remote repository.
 
 Load the module:
 
-`skills/rhy-project-system-pack/references/project-ship-pr.md`
+`skills/forge-system-pack/references/forge-ship.md`
 
 Current standard:
 
