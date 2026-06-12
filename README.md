@@ -1,12 +1,18 @@
 # Workflow Me
 
-Reusable Codex workflow skills and workflow packs.
+Reusable Codex workflow skills for Rhy/Jimm.
 
-## Packs
+## Current Pack
 
-- `workflow-packs/planning-init`: Superpower-style brainstorming preflight, requirement intake, and generic startup `init.sh` generation.
-- `workflow-packs/rhy-chinab2c`: Rhy/Jason development, debugging, second-brain, and ChinaB2C UI workflows.
+- `skills/rhy-project-system-pack/`: personal project workflow system.
 
-## Direct Skills
+This pack uses one thin entry skill plus five capability skills:
 
-Individual skills are also available under `skills/` for direct installation.
+- `rhy-project-system`: index and router.
+- `project-init-doc-rules`: project rules, `AGENTS.md`, and docs taxonomy.
+- `task-intake-prd-plan`: PRD, task package, `feature_list.json`, and `progress.md`.
+- `project-startup-check`: local startup scan and reusable `init.sh`.
+- `ai-product-workflow-intake`: AI product workflow stage boundaries and provider verification.
+- `project-ship-pr`: push to `jason`, code review, PR, then merge to `main`.
+
+Old project-specific skill folders and obsolete workflow packs have been removed from this repository. Project-specific behavior should live in each project's own `AGENTS.md`, docs, or overlay package.

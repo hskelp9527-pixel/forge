@@ -1,3 +1,0 @@
-display_name: Jason Web UI ChinaB2C
-short_description: ChinaB2C two-column AI workbench UI pattern.
-default_prompt: Apply Jason's ChinaB2C workbench UI pattern: left inputs, right workflow/results, step tabs, hidden independent scroll areas, history modal, and export actions.

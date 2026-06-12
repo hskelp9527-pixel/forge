@@ -1,4 +1,0 @@
-interface:
-  display_name: "ChinaB2C Test Orchestrator"
-  short_description: "根据测试范围推荐测试类型并编排子代理完成完整测试轮次"
-  default_prompt: "Use $chinab2c-test-orchestrator to plan and run a full test round for a selected ChinaB2C feature scope."
