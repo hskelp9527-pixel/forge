@@ -1,6 +1,6 @@
 ---
 name: forge-task-plan
-description: Requirement confirmation and auditable task-package workflow for repo changes that should not jump straight into coding. Use when the user says task prd plan, 确认需求, 先聊需求, 先看代码, 先扫描项目, 先给方案, 先别开发, 我确认后再开发, or asks for PRD / development plan / process log / agent handoff. Default to demand clarification, code inspection, solution restatement, BDD acceptance scenarios, and user approval before choosing PRD writing, task-package creation, or development. Enforce feature_list.json, progress.md, round-close checks, main-agent audit, document naming, agent self-scan instructions, task claim/completion records, and no execution until the user accepts the agent's restated requirements, acceptance criteria, and forbidden actions.
+description: Forge task planning workflow. Use for requirement confirmation, PRD, development packages, feature_list.json, progress.md, and agent handoff before coding.
 ---
 
 # Forge Task Plan

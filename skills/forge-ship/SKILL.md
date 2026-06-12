@@ -1,6 +1,6 @@
 ---
 name: forge-ship
-description: Generic Git shipping workflow for Rhy/Jimm projects. Use when the user asks to push, upload, sync, ship, publish, open PR, code review, merge to main, or deploy. Enforces repo scan first, scoped commit, push to remote branch jason, code review and PR, then merge to main only after approval.
+description: Generic Git shipping workflow for Rhy/Jimm projects. Use when the user asks to push, upload, sync, ship, publish, open PR, code review, merge to a base branch, or deploy. Enforces repo scan first, first-use repo and upload-branch confirmation, scoped commit, explicit push refspec, code review and PR, and merge to the base branch only after approval.
 ---
 
 # Forge Ship
@@ -14,9 +14,10 @@ Load the module:
 Current standard:
 
 1. commit only scoped files
-2. push explicitly to remote branch `jason`
-3. run code review
-4. open or update PR into `main`
-5. merge to `main` only after explicit approval
+2. first use asks for repository, remote, upload branch, and upload scope
+3. push with an explicit refspec to the user-confirmed upload branch
+4. run code review
+5. open or update PR into the confirmed base branch
+6. merge to the base branch only after explicit approval
 
-Use remote branch `jason` for the first remote sync.
+Do not push directly to the base branch.

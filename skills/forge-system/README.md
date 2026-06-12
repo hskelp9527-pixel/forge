@@ -12,7 +12,7 @@ Forge is a personal workflow skill set for product thinking, project setup, task
 | Task package | `forge-task-plan` | A requirement needs PRD, `feature_list.json`, `progress.md`, handoff, or approval before coding. |
 | Startup | `forge-startup` | A project needs local startup, dependency/env/database checks, health checks, or `init.sh`. |
 | AI workflow | `forge-ai-flow` | AI generation/analysis needs stage boundaries, provider verification, history, export, or fallback rules. |
-| Ship | `forge-ship` | Work needs commit, push, review, PR, merge, or deploy follow-through. |
+| Ship | `forge-ship` | Work needs commit, push, review, PR, merge, or deploy follow-through with confirmed repo and branch scope. |
 
 ## Install For Codex
 

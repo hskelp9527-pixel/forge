@@ -11,7 +11,7 @@ Use this file to choose the right Forge skill.
 | Executable task package, PRD-to-development handoff | `forge-task-plan` | Task package has acceptance criteria |
 | Local startup, init.sh, env/service/health scan | `forge-startup` | Startup evidence exists |
 | AI generation/analysis flow with stages/provider/history/export | `forge-ai-flow` | Stage boundaries are explicit |
-| Push, PR, review, merge, deploy follow-through | `forge-ship` | Remote state and review status are reported |
+| Push, PR, review, merge, deploy follow-through | `forge-ship` | Repo, branch, upload scope, remote state, and review status are reported |
 
 ## Priority
 

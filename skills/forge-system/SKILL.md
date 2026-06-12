@@ -25,7 +25,7 @@ Forge is installed as visible standalone skills. `forge-system` is the index/rou
 | Full product PRD from zero-to-one product thinking | `forge-deep-prd` | `../forge-deep-prd/SKILL.md` |
 | Startup scan, local init script, dependency/env/health checks | `forge-startup` | `../forge-startup/SKILL.md` |
 | AI product workflow stage boundaries and provider verification | `forge-ai-flow` | `../forge-ai-flow/SKILL.md` |
-| Commit, push to `jason`, code review, PR, merge to `main` | `forge-ship` | `../forge-ship/SKILL.md` |
+| Commit, push with explicit refspec, code review, PR, merge to base branch | `forge-ship` | `../forge-ship/SKILL.md` |
 
 ## Routing Rules
 
@@ -111,7 +111,7 @@ Rules:
 - Do not mark `feature_list.json` items as passing without evidence.
 - Do not use `docs/开发任务/` as a substitute for `docs/tasks/` executable packages.
 - Do not copy project-specific rules from one repo into another unless they are clearly generic.
-- Do not push directly to `main`; push current work to remote branch `jason`, open/review PR, then merge to `main`.
+- Do not push directly to the base branch; push current work to the user-confirmed upload branch with an explicit refspec, open/review PR, then merge only after approval.
 
 ## Output
 
