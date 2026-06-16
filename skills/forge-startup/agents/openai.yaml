@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Startup"
+  short_description: "Local startup and env check"
+  default_prompt: "Use $forge-startup to scan the local repo startup path, env, database, running process, and health checks before development."

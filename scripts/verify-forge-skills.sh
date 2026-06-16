@@ -9,7 +9,7 @@ fail() {
   exit 1
 }
 
-for skill in forge-init forge-task-plan forge-deep-prd forge-startup forge-github-check forge-ai-flow forge-ship; do
+for skill in forge-init forge-task-plan forge-deep-prd forge-startup forge-deploy-server forge-github-check forge-ai-flow forge-ship; do
   file="$SKILLS_DIR/$skill/SKILL.md"
   test -f "$file" || fail "missing $file"
   grep -q "^name: $skill$" "$file" || fail "bad or missing name for $skill"
@@ -20,8 +20,9 @@ test -f "$SKILLS_DIR/RESOLVER.md" || fail "missing skills/RESOLVER.md"
 test -f "$SKILLS_DIR/README.md" || fail "missing skills/README.md"
 test -f "$SKILLS_DIR/forge-task-plan/references/workflow.md" || fail "missing forge-task-plan references"
 test -f "$SKILLS_DIR/forge-startup/templates/init.sh" || fail "missing forge-startup template"
+test -f "$SKILLS_DIR/forge-deploy-server/references/forge-deploy-server.md" || fail "missing forge-deploy-server reference"
 
-for ref in forge-deep-prd forge-startup forge-ai-flow forge-ship; do
+for ref in forge-deep-prd forge-startup forge-deploy-server forge-ai-flow forge-ship; do
   test -f "$SKILLS_DIR/$ref/references/$ref.md" || fail "missing $ref/references/$ref.md"
 done
 

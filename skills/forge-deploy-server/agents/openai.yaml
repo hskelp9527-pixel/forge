@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Deploy Server"
+  short_description: "Read-only remote server scan"
+  default_prompt: "Use $forge-deploy-server to inspect the remote server, check process/env/DB/health, and report what is broken."
