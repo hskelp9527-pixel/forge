@@ -10,6 +10,7 @@ Forge is a personal workflow skill set for product thinking, project setup, task
 | Product PRD | `forge-deep-prd` | A new product, major module, business line, competitor analysis, or product model needs deep thinking. |
 | Task package | `forge-task-plan` | A requirement needs PRD, `feature_list.json`, `progress.md`, handoff, or approval before coding. |
 | Startup | `forge-startup` | A project needs local startup, dependency/env/database checks, health checks, or `init.sh`. |
+| GitHub check | `forge-github-check` | Recent commits, branch drift, or handoff state need a read-only check. |
 | AI workflow | `forge-ai-flow` | AI generation/analysis needs stage boundaries, provider verification, history, export, or fallback rules. |
 | Ship | `forge-ship` | Work needs commit, push, review, PR, merge, or deploy follow-through with confirmed repo and branch scope. |
 
@@ -36,7 +37,7 @@ Invoke with slash commands if your Claude Code setup exposes installed skills as
 
 ## Routing
 
-Read `RESOLVER.md` when a request matches more than one skill. The router is documentation, not a visible skill, so `/forge` shows only six usable Forge skills.
+Read `RESOLVER.md` when a request matches more than one skill. The router is documentation, not a visible skill, so `/forge` shows only seven usable Forge skills.
 
 ## Verify
 
