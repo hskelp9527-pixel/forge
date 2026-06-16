@@ -9,7 +9,7 @@ fail() {
   exit 1
 }
 
-for skill in forge-init forge-task-plan forge-deep-prd forge-startup forge-ai-flow forge-ship; do
+for skill in forge-init forge-task-plan forge-deep-prd forge-startup forge-github-check forge-ai-flow forge-ship; do
   file="$SKILLS_DIR/$skill/SKILL.md"
   test -f "$file" || fail "missing $file"
   grep -q "^name: $skill$" "$file" || fail "bad or missing name for $skill"

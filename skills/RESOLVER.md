@@ -10,6 +10,7 @@ Use this file to choose the right Forge skill.
 | Zero-to-one product thinking, full PRD, business/module shape | `forge-deep-prd` | Product PRD is approved |
 | Executable task package, PRD-to-development handoff | `forge-task-plan` | Task package has acceptance criteria |
 | Local startup, init.sh, env/service/health scan | `forge-startup` | Startup evidence exists |
+| Recent commits, branch drift, repo handoff state | `forge-github-check` | Recent changes on the chosen branch are understood |
 | AI generation/analysis flow with stages/provider/history/export | `forge-ai-flow` | Stage boundaries are explicit |
 | Push, PR, review, merge, deploy follow-through | `forge-ship` | Repo, branch, upload scope, remote state, and review status are reported |
 
@@ -20,9 +21,10 @@ When multiple skills match:
 1. `forge-init`
 2. `forge-deep-prd`
 3. `forge-task-plan`
-4. `forge-ai-flow`
-5. `forge-startup`
-6. `forge-ship`
+4. `forge-github-check`
+5. `forge-ai-flow`
+6. `forge-startup`
+7. `forge-ship`
 
 Exception: if the user explicitly asks to ship or push current work, use `forge-ship` after checking repo state.
 
@@ -32,4 +34,5 @@ Exception: if the user explicitly asks to ship or push current work, use `forge-
 - `forge-task-plan` creates executable task packages; it does not force a full product PRD.
 - `forge-ai-flow` adds AI workflow boundaries; it does not own PRD structure.
 - `forge-startup` proves the project can run; it does not deploy.
+- `forge-github-check` reads recent commits and branch drift; it does not ship or modify history.
 - `forge-ship` moves reviewed work through Git; it does not decide product scope.
