@@ -12,6 +12,7 @@ Use this file to choose the right Forge skill.
 | Local startup, init.sh, env/service/health scan | `forge-startup` | Startup evidence exists |
 | Recent commits, branch drift, repo handoff state | `forge-github-check` | Recent changes on the chosen branch are understood |
 | AI generation/analysis flow with stages/provider/history/export | `forge-ai-flow` | Stage boundaries are explicit |
+| Reuse/migrate/copy a source feature into a target module | `forge-copy` | Copy Brief identifies reusable assets, adaptation needs, missing runtime conditions, and handoff boundary |
 | Push, PR, review, merge, deploy follow-through | `forge-ship` | Repo, branch, upload scope, remote state, and review status are reported |
 
 ## Priority
@@ -23,8 +24,9 @@ When multiple skills match:
 3. `forge-task-plan`
 4. `forge-github-check`
 5. `forge-ai-flow`
-6. `forge-startup`
-7. `forge-ship`
+6. `forge-copy`
+7. `forge-startup`
+8. `forge-ship`
 
 Exception: if the user explicitly asks to ship or push current work, use `forge-ship` after checking repo state.
 
@@ -33,6 +35,7 @@ Exception: if the user explicitly asks to ship or push current work, use `forge-
 - `forge-deep-prd` thinks through a product; it does not create executable task tracking.
 - `forge-task-plan` creates executable task packages; it does not force a full product PRD.
 - `forge-ai-flow` adds AI workflow boundaries; it does not own PRD structure.
+- `forge-copy` produces a Copy Brief for capability migration; it does not implement, copy code, or create a formal task package.
 - `forge-startup` proves the project can run; it does not deploy.
 - `forge-github-check` reads recent commits and branch drift; it does not ship or modify history.
 - `forge-ship` moves reviewed work through Git; it does not decide product scope.

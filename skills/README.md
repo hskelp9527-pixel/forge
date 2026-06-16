@@ -12,6 +12,7 @@ Forge is a personal workflow skill set for product thinking, project setup, task
 | Startup | `forge-startup` | A project needs local startup, dependency/env/database checks, health checks, or `init.sh`. |
 | GitHub check | `forge-github-check` | Recent commits, branch drift, or handoff state need a read-only check. |
 | AI workflow | `forge-ai-flow` | AI generation/analysis needs stage boundaries, provider verification, history, export, or fallback rules. |
+| Capability copy | `forge-copy` | A source feature/module should be reused or migrated into a target module as a PRD-like Copy Brief before coding. |
 | Ship | `forge-ship` | Work needs commit, push, review, PR, merge, or deploy follow-through with confirmed repo and branch scope. |
 
 ## Install For Codex
@@ -37,7 +38,7 @@ Invoke with slash commands if your Claude Code setup exposes installed skills as
 
 ## Routing
 
-Read `RESOLVER.md` when a request matches more than one skill. The router is documentation, not a visible skill, so `/forge` shows only seven usable Forge skills.
+Read `RESOLVER.md` when a request matches more than one skill. The router is documentation, not a visible skill, so `/forge` shows only eight usable Forge skills.
 
 ## Verify
 

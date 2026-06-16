@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Copy"
+  short_description: "Plan capability migrations without coding"
+  default_prompt: "Use $forge-copy to plan how to migrate or reuse a source feature in a target module."
