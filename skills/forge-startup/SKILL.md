@@ -1,11 +1,11 @@
 ---
 name: forge-startup
-description: Generic project startup scanner. Use when a repo needs a reusable init.sh, local startup scan, dependency/env/database checks, service start commands, health checks, or key page/API verification before development. Customizes itself from the current repo's AGENTS.md, README, scripts, env examples, and route files.
+description: Local startup and environment scanner for repos. Use when you need repeatable checks for dev startup, dependency/env/database validation, service commands, health checks, running processes, or key page/API verification before development. Do not use for remote server inspection.
 ---
 
 # Forge Startup
 
-Use this skill to create or update a project-local `init.sh` for repeatable local startup checks.
+Use this skill to create or update a project-local `init.sh` for repeatable local startup checks, including the local app and backend process.
 
 Load the module:
 
