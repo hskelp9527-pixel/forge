@@ -1,0 +1,4 @@
+interface:
+  display_name: "Forge Talk"
+  short_description: "总结当前上下文和任务目标，生成下一位 agent 可接手提示"
+  default_prompt: "Use $forge-talk to summarize the current context, task goal, task package state, remaining work, constraints, validation status, and a copy-ready prompt for the next agent."

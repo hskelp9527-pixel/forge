@@ -66,6 +66,22 @@ newchinab2c-ai-video-extension-20260511.md
 - `<path>`
 - `<path>`
 
+### 3.1 旧包 / 旧文档关系
+
+| 旧包或文档 | 当前关系 | 仍需继承 | 已废弃或不适用 | 接手 agent 动作 |
+| --- | --- | --- | --- | --- |
+| `<path>` / 未发现 | 继续 / 替代 / 拆分 / 归档 / 无关系 | <仍有效内容> | <过期结论> | <先读 / 只作参考 / 不再执行> |
+
+如果没有相关旧包，写：`未发现旧包或相关文档，本 PRD 是当前唯一执行依据`。
+
+### 3.2 当前工作区与脏改边界
+
+| 文件 | 状态 | 归属 | 本任务是否允许修改 | 处理要求 |
+| --- | --- | --- | --- | --- |
+| `<path>` | modified / untracked / deleted | 本任务 / 预先存在 / 无关 | 是 / 否 | <可编辑 / 不碰 / 不 stage / 不格式化 / 需用户确认> |
+
+接手 agent 不得修改、清理、格式化、stage 或提交标记为预先存在或无关的脏改。
+
 ## 4. 核心判断
 
 ## 5. PRD
@@ -91,11 +107,38 @@ newchinab2c-ai-video-extension-20260511.md
 接手 agent 开始开发前必须先完成：
 
 1. 打开本文档。
-2. 自行扫描上方列出的相关代码文件，做深度确认。
-3. 复述本次任务要做什么、验收条件是什么、禁止执行项是什么，以及哪些 Agent 建议已经被用户确认采纳。
-4. 如果用户没有认可复述内容，继续确认，不得开发。
+2. 打开 `feature_list.json` 与 `progress.md`。
+3. 按 `3.1` 判断旧包关系，确认没有沿用过期结论。
+4. 按 `3.2` 确认脏改边界，不能碰无关脏改。
+5. 自行扫描上方列出的相关代码文件，做深度确认。
+6. 复述本次任务要做什么、验收条件是什么、禁止执行项是什么，以及哪些 Agent 建议已经被用户确认采纳。
+7. 如果用户没有认可复述内容，继续确认，不得开发。
 
 用户只需要确认流程、验收条件和禁止执行项；更细的开发实现细节由接手 agent 基于代码扫描后自行决定。
+
+### 9.2 Fresh-Context Handoff
+
+| 项目 | 交接内容 |
+| --- | --- |
+| 接手前执行顺序 | 1. <读规则> 2. <读旧包关系> 3. <查脏改> 4. <读代码入口> 5. <领取一个 feature> 6. <复述并等待确认> |
+| 当前上下文摘要 | <把聊天里必须知道的信息写进来> |
+| 已确认范围 | <用户已确认要做什么> |
+| 明确不做 | <不在本轮做什么> |
+| 禁止事项 | <不能改的文件、服务、数据、provider、分支、UX 路径> |
+| 验证要求 | <必须跑的验证、命令、用户路径和证据路径> |
+| 停止条件 | <遇到旧包矛盾、脏改不清、验证失败、权限不足时如何停下并记录> |
+
+### 9.5 Skill / Agent Routing
+
+| 子任务 | 任务性质 | 推荐 skill / agent | 为什么适合 | 接手前必须读取 | 完成标准 | 禁止越界 |
+| --- | --- | --- | --- | --- | --- | --- |
+| <A> | <规划 / 前端 / 排障 / 审查 / 验证 / skill 更新> | `<skill-name>` / `<agent-name>` | <为什么不是其他 skill> | `<path>` / <证据> | <用户可验收结果> | <不能改什么> |
+
+说明：
+
+- 如果需要先由 `$think` 判断方向，再由 `$task-skill-router` 拆 skill 路由，把两个阶段分开写。
+- 如果工作需要任务包、`feature_list.json`、`progress.md` 或多轮接手，路由后的执行规划仍归 `$forge-task-plan` 管。
+- Subagent 的输出必须由主 Agent 复核；不能把 subagent finding 直接写成已验证事实。
 
 ## 10. BDD 验收场景
 
@@ -121,6 +164,12 @@ BDD 验收场景必须先定义；TDD 是否执行由用户确认质量模式后
 ## 12. 验收标准
 
 ## 13. 禁止执行项
+
+必须包含：
+
+- 不得碰旧包关系中标记为只作历史参考或已废弃的执行路径。
+- 不得碰 `3.2` 中标记为预先存在或无关的脏改。
+- 不得在没有证据的情况下把 `feature_list.json` 的 `passes` 改为 `true`。
 
 ## 14. 任务领取与完成记录
 
@@ -197,6 +246,8 @@ Append one round section at the end of every development execution round. Do not
 - Active branch: `<branch>`
 - Latest commit: `<hash or none>`
 - Feature list: `feature_list.json`
+- Related old package: `<path>` / none; relationship: continue / replace / split / supersede / no relation
+- Dirty worktree boundary: <task-owned dirty files; pre-existing or unrelated dirty files that must not be touched>
 
 ## Round <N> - <YYYY-MM-DD HH:mm>
 
@@ -222,6 +273,8 @@ Append one round section at the end of every development execution round. Do not
 
 - Commit: `<hash>`
 - git status: clean / not clean
+- 本轮只提交任务相关文件：是 / 否；如果否，说明原因
+- 预先存在或无关脏改是否保持未触碰：是 / 否 / 不适用
 ```
 
 ## Main Agent Audit Skeleton
@@ -245,6 +298,8 @@ Append this to `progress.md` after code review / integration review for multi-ag
 - git commit 是否存在：通过 / 不通过
 - git status 是否干净：通过 / 不通过
 - 下一轮 Agent 能否不问人直接继续：通过 / 不通过
+- 旧包关系是否写清楚：通过 / 不通过
+- 脏改边界是否写清楚且未越界：通过 / 不通过
 
 ### 发现的问题
 
@@ -321,14 +376,21 @@ BDD 验收场景必须先定义；TDD 是否执行由用户确认质量模式后
 - 已确认的验收条件：
 - 已确认的禁止执行项：
 - 已确认的质量模式：<轻量验证 / 关键路径 TDD / 完整 TDD>
+- 已确认的 Skill / Agent 路由：
 - 下一阶段建议：<写 PRD / 进入开发 / 继续确认>
 
-## 9. 任务领取与完成记录
+## 9. Skill / Agent Routing
+
+| 子任务 | 推荐 skill / agent | 输入证据 | 完成标准 | 状态 |
+| --- | --- | --- | --- | --- |
+| <A> | `<skill-name>` / `<agent-name>` | `<path>` / <证据> | <完成标准> | <待确认 / 已确认 / 不采用> |
+
+## 10. 任务领取与完成记录
 
 | 任务 | 领取 agent | 分支 | 领取时间 | 完成时间 | 状态 | 备注 |
 | --- | --- | --- | --- | --- | --- | --- |
 
-## 10. 输出文档清单
+## 11. 输出文档清单
 ```
 
 ## Old Doc Status Update Pattern

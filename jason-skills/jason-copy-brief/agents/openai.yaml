@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jason Copy Brief"
+  short_description: "Plan capability migrations without coding"
+  default_prompt: "Use $jason-copy-brief to plan how to migrate or reuse a source feature in a target module."

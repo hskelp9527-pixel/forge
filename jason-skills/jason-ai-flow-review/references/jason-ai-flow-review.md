@@ -1,4 +1,4 @@
-# Forge AI Flow Module
+# Jason AI Flow Review Module
 
 Use this module only for AI product workflows that have multi-step generation, analysis, provider calls, user-editable artifacts, exports, or history.
 
@@ -82,4 +82,4 @@ Examples of overlay content:
 
 For direct invocation use:
 
-`skills/forge-ai-flow/SKILL.md`
+`jason-skills/jason-ai-flow-review/SKILL.md`

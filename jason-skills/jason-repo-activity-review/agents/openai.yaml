@@ -1,0 +1,7 @@
+interface:
+  display_name: "Jason Repo Activity Review"
+  short_description: "只读检查当前分支或指定分支的近期提交、作者和差异"
+  default_prompt: "Use $jason-repo-activity-review to inspect the current branch or a specified branch and summarize recent commits, authors, and local-vs-remote drift."
+
+policy:
+  allow_implicit_invocation: true

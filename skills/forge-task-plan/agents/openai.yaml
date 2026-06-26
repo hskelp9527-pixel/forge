@@ -1,4 +1,4 @@
 interface:
   display_name: "Task PRD Plan"
-  short_description: "先确认需求、扫描代码、补充 Agent 反馈、风险提醒和换路思考，再决定写 PRD 或开发"
-  default_prompt: "Use $forge-task-plan to confirm requirements, scan related code, separate the user's description from the agent's understanding, feedback, and alternative solution frames, restate the solution with BDD acceptance scenarios and forbidden actions, then recommend whether to write a PRD or start development."
+  short_description: "先确认需求、扫描代码，并写清可交接的任务包、验证和禁区"
+  default_prompt: "Use $forge-task-plan to confirm requirements, scan related code, separate the user's description from the agent's understanding, feedback, and alternative solution frames, restate the solution with BDD acceptance scenarios and forbidden actions, then recommend whether to write a PRD or start development. For durable packages, write a fresh-context handoff that names execution order, old package relationships, validation requirements, forbidden actions, and dirty worktree boundaries."

@@ -1,18 +1,16 @@
-# Forge Skills
+# Forge Core Skills
 
-Forge is a personal workflow skill set for product thinking, project setup, task planning, startup checks, AI workflow boundaries, and Git/PR shipping.
+Forge core is the project-to-delivery backbone: project setup, task planning, startup checks, deploy inspection, and Git/PR shipping.
 
 ## Skill Map
 
 | Category | Skill | Use when |
 | --- | --- | --- |
 | Project rules | `forge-init` | A repo needs `AGENTS.md`, docs taxonomy, or task-package rules. |
-| Product PRD | `forge-deep-prd` | A new product, major module, business line, competitor analysis, or product model needs deep thinking. |
 | Task package | `forge-task-plan` | A requirement needs PRD, `feature_list.json`, `progress.md`, handoff, or approval before coding. |
 | Startup | `forge-startup` | A project needs local startup, dependency/env/database checks, health checks, or `init.sh`. |
 | Deploy server | `forge-deploy-server` | A remote server needs read-only checks for process, env, DB, health, and logs after a web issue. |
-| GitHub check | `forge-github-check` | Recent commits, branch drift, or handoff state need a read-only check. |
-| AI workflow | `forge-ai-flow` | AI generation/analysis needs stage boundaries, provider verification, history, export, or fallback rules. |
+| Talk | `forge-talk` | Current context, task goal, remaining work, and next-agent prompt need a quick continuation brief. |
 | Ship | `forge-ship` | Work needs commit, push, review, PR, merge, or deploy follow-through with confirmed repo and branch scope. |
 
 ## Install For Codex
@@ -23,7 +21,7 @@ Copy the standalone skill directories into Codex skills:
 cp -R skills/forge-* ~/.codex/skills/
 ```
 
-Invoke by skill name, for example `forge-task-plan` or `forge-deep-prd`.
+Invoke by skill name, for example `forge-task-plan` or `forge-startup`.
 
 ## Install For Claude Code
 
@@ -38,7 +36,7 @@ Invoke with slash commands if your Claude Code setup exposes installed skills as
 
 ## Routing
 
-Read `RESOLVER.md` when a request matches more than one skill. The router is documentation, not a visible skill, so `/forge` shows only eight usable Forge skills.
+Read `RESOLVER.md` when a request matches more than one skill. Non-core personal skills live in `../jason-skills`.
 
 ## Verify
 

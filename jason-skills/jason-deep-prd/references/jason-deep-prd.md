@@ -1,4 +1,4 @@
-# Forge Deep PRD Module
+# Jason Deep PRD Module
 
 Use this module for product-level thinking before implementation.
 
