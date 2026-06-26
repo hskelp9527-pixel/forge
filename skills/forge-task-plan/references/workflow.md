@@ -8,6 +8,7 @@ Use this workflow when the request has at least one of these traits:
 - changes permissions, configuration, data flow, admin tooling, or shared behavior
 - asks for a PRD, development plan, or structured handoff
 - needs multi-round execution, resumable progress, or main-agent audit
+- needs skill/agent routing, subagent assignment, or a fresh-context continuation plan
 - explicitly says "task prd plan", "确认需求", "先聊需求", "先扫描项目", "先看代码", "先给方案", "先别开发", "确认后再写文档", or "我确认后再开发"
 
 ## 2. Read First
@@ -120,7 +121,26 @@ Quality mode guidance:
 - `关键路径 TDD`: medium task or important regression risk; apply TDD only to core logic, permissions, data transforms, API contracts, or fragile paths
 - `完整 TDD`: high-risk or multi-module work involving payment, credits, permissions, data loss, security, migrations, or broad shared behavior
 
-## 7. Stage Recommendation
+## 7. Skill / Agent Routing Gate
+
+Use this gate before writing the task package when the work has more than one execution lane, could benefit from different local skills, or may continue through subagents.
+
+If `$task-skill-router` is available, use it to draft the routing table. If it is unavailable, create the same table directly.
+
+For each lane, record:
+
+- task name and user-visible purpose
+- recommended skill or agent
+- why this skill/agent fits better than nearby alternatives
+- input evidence the receiving agent must read first
+- completion standard and validation evidence
+- owner boundary, especially files or responsibilities that should not be edited by another lane
+
+Do not let routing replace requirement confirmation. The user still approves scope, acceptance criteria, forbidden actions, and quality mode before execution.
+
+For multi-agent work, add a main-agent audit lane. Subagent findings are leads, not facts; the main agent must re-read cited code or evidence before accepting them.
+
+## 8. Stage Recommendation
 
 Recommend PRD / plan when:
 
@@ -140,7 +160,7 @@ Recommend more clarification when:
 - user-facing behavior cannot be inferred from code or docs
 - the acceptance scenarios are still vague
 
-## 8. Documentation Naming
+## 9. Documentation Naming
 
 Unless a repo-local convention overrides this, name new planning documents as:
 
@@ -151,17 +171,21 @@ Examples:
 - `newchinab2c-ai-video-extension-20260511.md`
 - `chinab2c-image-url-history-20260511.md`
 
-## 9. Documentation Order
+## 10. Documentation Order
 
 Preferred order:
 
-1. update old task doc status if needed
-2. write the new PRD + development plan
-3. create `feature_list.json` when the work is executable, multi-round, or handoff-oriented
-4. create `progress.md` when the work is executable, multi-round, or handoff-oriented
-5. write the process log
+1. find related old task packages, PRDs, progress logs, issue docs, or handoff notes
+2. decide whether this package continues, replaces, splits from, or supersedes each old artifact
+3. update old task doc status if needed
+4. write the new PRD + development plan
+5. create `feature_list.json` when the work is executable, multi-round, or handoff-oriented
+6. create `progress.md` when the work is executable, multi-round, or handoff-oriented
+7. write the process log
 
-## 10. Task Package Mode
+If there is no old package or related artifact, write `未发现旧包或相关文档` explicitly. Do not let a fresh-context agent guess whether an older package still applies.
+
+## 11. Task Package Mode
 
 Use task package mode when the task needs durable execution or future-agent handoff.
 
@@ -197,19 +221,34 @@ All items start as `passes: false`. Only change an item to `passes: true` after 
 - where the next agent should continue
 - commit hash and clean / dirty git status
 
-## 11. Agent Handoff Rules
+## 12. Fresh-Context Handoff Contract
+
+Every durable package must include a section for a receiving agent that knows nothing except the files in the package. The section must state:
+
+- execution order: exact first files to read, checks to run, and the first feature item to claim
+- old package relationship: continue / replace / split / supersede / no related old package
+- context boundary: what chat-only assumptions were moved into the document and what is still unknown
+- prohibited actions: files, services, branches, data, providers, or UX paths the agent must not touch
+- dirty worktree boundary: current dirty files, which ones are task-owned, which ones are pre-existing or unrelated, and which must not be staged, reformatted, deleted, or "cleaned up"
+- validation requirements: required user-path, headless, smoke, provider, browser, or API checks, plus where evidence must be saved
+- handoff stop rule: what to record in `progress.md` if any required validation, commit, or clean-status step is blocked
+
+If the task starts in a dirty repo, the package must name the dirty files before development begins. A later agent may only modify dirty files that are explicitly task-owned or explicitly approved by the user.
+
+## 13. Agent Handoff Rules
 
 Every PRD / plan intended for execution must tell the receiving agent to:
 
 - open the document first
 - scan the referenced code files independently before choosing implementation details
+- read the Fresh-Context Handoff section and follow its execution order
 - restate work plan, acceptance criteria, forbidden actions, and which earlier agent suggestions were user-approved to the user
 - wait if the user has not accepted the restatement
 - record task claim and completion status
 - keep `feature_list.json` and `progress.md` current
 - complete the round-close checklist before handoff
 
-## 12. Development Round-Close Checklist
+## 14. Development Round-Close Checklist
 
 Before ending a development execution round, the executing agent must:
 
@@ -220,7 +259,7 @@ Before ending a development execution round, the executing agent must:
 
 This checklist applies to development execution rounds, not pure clarification or PRD-only rounds. If any item is blocked, explain the blocker, remaining risk, and next action in `progress.md`; keep unverified features at `passes: false`.
 
-## 13. Main Agent Audit
+## 15. Main Agent Audit
 
 For multi-agent or handoff work, the main agent review must check:
 
@@ -231,6 +270,7 @@ For multi-agent or handoff work, the main agent review must check:
 - failed or unverified items are explicitly explained
 - the round has a git commit
 - `git status` is clean or dirty state is explicitly explained
+- pre-existing dirty files were not modified, staged, reformatted, or deleted unless the package marked them as task-owned
 
 Write the audit result back to `progress.md`.
 

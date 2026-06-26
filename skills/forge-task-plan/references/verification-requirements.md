@@ -89,10 +89,24 @@ Before ending a development execution round, verify and record:
 3. which `feature_list.json` items changed
 4. which commit contains the round
 5. whether `git status` is clean
+6. whether any pre-existing or unrelated dirty files remained untouched
 
 If any item is blocked, the round may stop only if the blocker and dirty state are explicitly documented in `progress.md`.
 
-## 6. Minimum Questions the Output Must Answer
+## 6. Handoff Validation Contract
+
+For a package that another conversation or agent may execute, validation requirements must be written before execution starts. Name:
+
+- the pre-change failing check or reproduction, when the task is a bug fix
+- the user-path test that can move each `feature_list.json` item from `passes: false` to `passes: true`
+- the exact commands, browser paths, API calls, provider paths, or manual checks required
+- the evidence file location under `evidence/`
+- the validation layer that is allowed to be skipped only with a documented blocker
+- the old package or old doc whose validation claims are still trusted, if any
+
+A receiving agent must not mark success from memory, from an old package, or from a subagent summary. It must either rerun the required validation or record why rerun is blocked and keep the affected feature at `passes: false`.
+
+## 7. Minimum Questions the Output Must Answer
 
 For TDD + validation claims to be credible, the output must answer:
 
@@ -102,3 +116,4 @@ For TDD + validation claims to be credible, the output must answer:
 4. what user-visible result proves the benefit?
 5. which user-path evidence proves each `passes: true` feature?
 6. can the next agent continue without asking the user?
+7. what old package relationship, execution order, forbidden actions, validation requirements, and dirty worktree boundaries must the next agent follow?

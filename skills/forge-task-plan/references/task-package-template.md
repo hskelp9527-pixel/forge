@@ -56,6 +56,14 @@ Agent 反馈：
 - <which modules / users / admin flows are affected>
 - <what can break if done incorrectly>
 
+旧包 / 旧文档关系：
+
+| 旧包或文档 | 当前关系 | 需要继承的内容 | 已废弃或不适用内容 | 接手 agent 动作 |
+| --- | --- | --- | --- | --- |
+| `<path>` / 未发现 | 继续 / 替代 / 拆分 / 归档 / 无关系 | <仍有效的背景、验收、限制> | <不再适用的旧结论> | <先读 / 只作历史参考 / 不要再执行> |
+
+如果没有旧包或相关文档，写：`未发现旧包或相关文档，本任务包是当前唯一执行依据`。
+
 接手 agent 先看这些模块，不要只看文档：
 
 - `<path>`
@@ -64,11 +72,43 @@ Agent 反馈：
 
 接手 agent 必须自行扫描上述代码后再决定具体实现。不要只根据本文档直接编码。
 
+Fresh-context handoff：
+
+| 项目 | 交接内容 |
+| --- | --- |
+| 接手前执行顺序 | 1. <读 AGENTS / 规则> 2. <读旧包关系> 3. <读代码入口> 4. <确认 feature_list> 5. <复述并等待确认> |
+| 当前上下文摘要 | <把聊天里必须知道的信息写进来，不依赖当前对话记忆> |
+| 已确认范围 | <用户已经确认要做什么> |
+| 明确不做 | <用户未要求、已拒绝、或为了控范围不做什么> |
+| 禁止事项 | <不能改的文件、接口、服务、分支、数据、provider、UX 路径> |
+| 脏改边界 | <当前 git status；哪些脏文件属于本任务；哪些是预先存在或无关脏改，不能碰、不能 stage、不能格式化、不能删除> |
+| 验证要求 | <必须跑的用户路径 / headless / smoke / provider / API / browser 验证，以及证据保存路径> |
+| 停止条件 | <缺权限、环境不可用、旧包矛盾、验证失败、脏改边界不清时如何停下并写入 progress.md> |
+
+推荐 skill / agent 路由：
+
+| 子任务 | 任务性质 | 推荐 skill / agent | 为什么适合 | 接手前必须读取 | 完成标准 | 禁止越界 |
+| --- | --- | --- | --- | --- | --- | --- |
+| <Task Name> | <规划 / 前端 / 排障 / 审查 / 验证 / skill 更新> | `<skill-name>` / `<agent-name>` | <为什么不是其他 skill> | `<path>` / <证据> | <用户可验收结果> | <不能改什么> |
+
+如果本轮使用 subagent，主 Agent 必须复核 subagent 的关键 finding。Subagent 结论只能作为线索，不能直接当成已验证事实写入验收结果。
+
 接手后要完成什么：
 
 - <deliverable 1>
 - <deliverable 2>
 - <deliverable 3>
+
+执行顺序：
+
+1. <read repo rules and referenced package files>
+2. <claim exactly one feature_list.json item>
+3. <run or record the pre-change failing check / reproduction when relevant>
+4. <make the smallest scoped change>
+5. <run required validation and save evidence>
+6. <update feature_list.json and progress.md truthfully>
+7. <commit only task-owned files if this is a development round>
+8. <record clean or explicitly dirty git status>
 
 feature_list.json 映射：
 
@@ -112,11 +152,14 @@ BDD 验收场景必须先定义；TDD 是否执行由用户确认质量模式后
 - <observable success condition 2>
 - `feature_list.json` 中对应 feature 的状态真实反映测试结果
 - `progress.md` 已追加本轮完成、修改文件、测试、证据、剩余工作和下一轮建议
+- 验证证据已保存到本任务包 `evidence/`，并在 `feature_list.json` 与 `progress.md` 同时引用
 
 禁止执行项：
 
 - <forbidden action 1>
 - <forbidden action 2>
+- 不得修改、清理、格式化、stage 或提交 Fresh-context handoff 中标记为预先存在或无关的脏改
+- 不得沿用旧包中过期或已废弃的结论，除非本任务包明确标记为继续继承
 
 每轮收工四件事：
 
@@ -143,11 +186,15 @@ A task package is not complete if it only contains feature names. It must explai
 - what the user said and what the agent added as feedback
 - what alternate solution frames were considered
 - which agent suggestions the user accepted, rejected, or left undecided
+- how this package relates to old task packages, old PRDs, old progress logs, or issue docs
+- the exact execution order for a receiving agent with no chat context
 - which quality mode the user confirmed and what verification that implies
 - where to look first
 - what “done” actually means
+- which skill or agent should handle each execution lane
 - how the user can verify it
 - what the agent must not do
+- which dirty files are task-owned and which pre-existing dirty files must not be touched
 - which `feature_list.json` item it maps to
 - what user-path test can turn `passes` from `false` to `true`
 - where evidence should be saved

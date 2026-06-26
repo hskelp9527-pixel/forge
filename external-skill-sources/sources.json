@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "updated_at": "2026-06-26",
+  "rules": [
+    "This file records third-party skill sources and install commands only.",
+    "Do not vendor third-party skill source code into this repository.",
+    "Use --skill when only one skill from a multi-skill repository should be installed."
+  ],
+  "sources": [
+    {
+      "id": "waza",
+      "source": "tw93/Waza",
+      "source_url": "https://github.com/tw93/Waza",
+      "install_command": "npx skills add tw93/Waza -g",
+      "selected_skills": [
+        "think",
+        "hunt",
+        "check",
+        "read",
+        "write",
+        "learn",
+        "health",
+        "design"
+      ],
+      "notes": "Installed Waza skills can be updated as a source family. Do not include Lark or unrelated skill families in the same update."
+    },
+    {
+      "id": "ponytail",
+      "source": "DietrichGebert/ponytail",
+      "source_url": "https://github.com/DietrichGebert/ponytail",
+      "install_command": "npx skills add DietrichGebert/ponytail -g --skill ponytail",
+      "selected_skills": [
+        "ponytail"
+      ],
+      "notes": "Minimal-scope/YAGNI skill. Install only the core ponytail skill unless the review/debt helper skills are explicitly needed."
+    },
+    {
+      "id": "superpower-brainstorming",
+      "source": "obra/superpowers",
+      "source_url": "https://github.com/obra/superpowers",
+      "install_command": "npx skills add obra/superpowers -g --skill brainstorming",
+      "selected_skills": [
+        "brainstorming"
+      ],
+      "local_display_name": "superpower-brainstorming",
+      "notes": "Special case: only the brainstorming skill is needed, not the full superpowers skill set."
+    },
+    {
+      "id": "qiaomu-goal-meta-skill",
+      "source": "joeseesun/qiaomu-goal-meta-skill",
+      "source_url": "https://github.com/joeseesun/qiaomu-goal-meta-skill",
+      "install_command": "npx skills add joeseesun/qiaomu-goal-meta-skill -g",
+      "selected_skills": [
+        "qiaomu-goal-meta-skill"
+      ],
+      "notes": "Turns vague work into a copy-ready Codex /goal command with verification, boundaries, iteration policy, and pause conditions."
+    },
+    {
+      "id": "yao-meta-skill",
+      "source": "yaojingang/yao-meta-skill",
+      "source_url": "https://github.com/yaojingang/yao-meta-skill",
+      "install_command": "npx skills add yaojingang/yao-meta-skill -g --path . --name yao-meta-skill",
+      "selected_skills": [
+        "yao-meta-skill"
+      ],
+      "notes": "Create, refactor, evaluate, and package agent skills. Keep SKILL.md lean, put guidance in references, logic in scripts, and evidence in reports."
+    },
+    {
+      "id": "forge",
+      "source": "hskelp9527-pixel/forge",
+      "source_url": "https://github.com/hskelp9527-pixel/forge",
+      "install_command": "Install core skills from this repository's skills/ directory; install personal non-core skills from jason-skills/ when needed.",
+      "selected_skills": [
+        "forge-init",
+        "forge-task-plan",
+        "forge-startup",
+        "forge-deploy-server",
+        "forge-ship",
+        "jason-copy-brief",
+        "jason-ai-flow-review",
+        "jason-repo-activity-review",
+        "jason-deep-prd",
+        "forge-talk"
+      ],
+      "notes": "Canonical repository for Jason-owned workflow assets."
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 ---
-name: forge-github-check
-description: Read-only GitHub repo and branch activity checker for new-project onboarding and multi-person maintenance. Use when you need to inspect recent commits, compare the current branch or a specified branch, confirm local versus remote state, or quickly learn what others changed before touching code.
+name: jason-repo-activity-review
+description: Personal read-only GitHub repo and branch activity checker for new-project onboarding and multi-person maintenance. Use when you need to inspect recent commits, compare the current branch or a specified branch, confirm local versus remote state, or quickly learn what others changed before touching code.
 ---
 
-# Forge GitHub Check
+# Jason Repo Activity Review
 
 Use this skill to inspect Git activity without changing anything.
 

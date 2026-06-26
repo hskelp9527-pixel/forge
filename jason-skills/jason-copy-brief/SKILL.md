@@ -1,13 +1,13 @@
 ---
-name: forge-copy
-description: "Capability-migration planning skill for reusing or adapting a source feature into a target module without coding. Use when the user says \"用 forge-copy\", asks to migrate/copy/reuse/port a feature, UI, prompt, generation logic, schema, history/export behavior, service, or workflow from one product/module/project to another, or needs a PRD-like Copy Brief that decides what can be reused, adapted, rebuilt, or blocked by external runtime conditions. Defaults to documentation only: no code changes, no implementation, no formal task package creation."
+name: jason-copy-brief
+description: "Personal capability-migration planning skill for reusing or adapting a source feature into a target module without coding. Use when the user says \"用 jason-copy-brief\", asks to migrate/copy/reuse/port a feature, UI, prompt, generation logic, schema, history/export behavior, service, or workflow from one product/module/project to another, or needs a PRD-like Copy Brief that decides what can be reused, adapted, rebuilt, or blocked by external runtime conditions. Defaults to documentation only: no code changes, no implementation, no formal task package creation."
 ---
 
-# Forge Copy
+# Jason Copy Brief
 
 Use this skill to produce a capability-migration plan, not to copy code.
 
-The user should be able to say roughly: `用 forge-copy：把 <源功能> 迁移/复用到 <目标模块>`.
+The user should be able to say roughly: `用 jason-copy-brief：把 <源功能> 迁移/复用到 <目标模块>`.
 
 ## Core Rule
 
