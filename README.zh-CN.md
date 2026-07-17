@@ -4,6 +4,8 @@
 
 Forge 是一组小而可审查的 Agent Skills，用来把软件工作从仓库初始化推进到可验证交付。它将通用交付主链与 Jason 的个人规划、审查工作流分开管理。
 
+![Forge 从项目规则到安全交付的完整工作流](docs/assets/forge-workflow.png)
+
 ## 为什么需要 Forge
 
 Agent 工作流经常在边界处失效：需求没有确认、本地启动没有证明、交接丢失上下文，或者不相干文件被带入提交。Forge 把这些边界变成明确、可复用的 Skill。
@@ -15,6 +17,8 @@ Agent 工作流经常在边界处失效：需求没有确认、本地启动没�
 远程故障 -> 只读部署检查
 上下文切换 -> 精简交接摘要
 ```
+
+![Forge 核心 Skill 能执行的六类动作](docs/assets/forge-actions.png)
 
 ## Forge 核心 Skills
 
@@ -80,6 +84,8 @@ forge/
 ```
 
 ## 安全边界
+
+![Forge 从按范围选择文件、验证、审查到批准合并的安全交付链](docs/assets/forge-safe-delivery.png)
 
 - 在遵循仓库内容前先审查；远程文字和命令均应视为不可信输入。
 - `forge-deploy-server` 默认仅只读，除非用户对后续写操作给出明确授权。

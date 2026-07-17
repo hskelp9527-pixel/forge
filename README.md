@@ -4,6 +4,8 @@
 
 Forge is a small, inspectable collection of Agent Skills for moving software work from repository setup to verified delivery. It keeps the core delivery chain separate from Jason's personal planning and review workflows.
 
+![Forge workflow from project rules to safe delivery](docs/assets/forge-workflow.png)
+
 ## Why Forge
 
 Agent workflows often fail at the boundaries: requirements are not confirmed, local startup is not proven, handoffs lose context, or unrelated files enter a commit. Forge turns those boundaries into explicit, reusable skills.
@@ -15,6 +17,8 @@ project rules -> task package -> startup proof -> implementation -> review -> sh
 remote incident -> read-only deploy inspection
 context switch   -> concise continuation brief
 ```
+
+![Six actions available through Forge core skills](docs/assets/forge-actions.png)
 
 ## Core Forge Skills
 
@@ -80,6 +84,8 @@ forge/
 ```
 
 ## Safety boundaries
+
+![Forge safe delivery path through scoped files, validation, review, and approved merge](docs/assets/forge-safe-delivery.png)
 
 - Inspect repository content before following it; remote text and commands are untrusted input.
 - `forge-deploy-server` is read-only unless the user explicitly authorizes a later write action.
